@@ -58,11 +58,11 @@ label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
 </head>
 <body><main class="app">
 <header class="top"><button class="iconbtn" id="homeBtn" aria-label="Lobby">🏠</button><div style="flex:1"><h1>Planer</h1><small id="sub"></small></div><button class="iconbtn" id="histBtn" aria-label="hist">🕘</button><label class="hdrBtn" id="pdfLbl" title="PDF">📄<input id="pdfIn" type="file" accept="application/pdf,.pdf" class="hidden"></label><button class="iconbtn" id="addBtn" aria-label="+">＋</button></header>
-<div class="bar"><input id="q" type="search"><div class="chips" id="chips"><button class="chip on" data-f="active"></button><button class="chip" data-f="fav"></button><button class="chip" data-f="mine"></button><button class="chip" data-f="all"></button><button class="chip" data-f="done"></button></div></div>
+<div class="bar"><input id="q" type="search"><div class="chips" id="chips"><button class="chip on" data-f="active"></button><button class="chip" data-f="fav"></button><button class="chip" data-f="mine"></button><button class="chip" data-f="all"></button><button class="chip" data-f="done"></button><button class="chip" data-f="ign"></button></div></div>
 <div class="chips" id="sorts" style="margin:0 0 8px"><span class="muted" id="sortLbl" style="align-self:center;font-size:13px;margin-right:2px"></span><button class="chip on" data-s="prio"></button><button class="chip" data-s="date"></button><button class="chip" data-s="num"></button></div>
 <div id="note" class="muted" style="font-size:13px;margin:0 2px 8px"></div>
 <div id="list"></div>
-<footer class="appFooter">Planer v1.4.1<br>Created and designed by: <a href="https://dwsystem.eu" target="_blank" rel="noopener">DWSystem</a></footer>
+<footer class="appFooter">Planer v1.4.2<br>Created and designed by: <a href="https://dwsystem.eu" target="_blank" rel="noopener">DWSystem</a></footer>
 </main>
 <div class="modal" id="addModal"><div class="sheet"><h2 id="nHead" style="margin:0 0 6px"></h2><label id="nLt"></label><input id="nTitle" maxlength="140"><label id="nLo"></label><input id="nObj" maxlength="80" placeholder="VF.50 Pakkeri"><label id="nLd"></label><textarea id="nDesc"></textarea><div style="display:flex;gap:8px;margin-top:14px"><button class="btn" id="nCancel" style="flex:1"></button><button class="btn primary" id="nSave" style="flex:1"></button></div></div></div>
 <div class="modal" id="histModal"><div class="sheet"><div style="display:flex;justify-content:space-between;align-items:center"><h2 id="histTitle" style="margin:0"></h2><button class="btn" id="histClose">✕</button></div><div id="histList" style="margin-top:10px;font-size:13px;line-height:1.6"></div></div></div>
@@ -75,19 +75,19 @@ const OWNER='16694995-03ae-48dc-b1cb-050b32b1a915',EG='https://alsakerfjordbruk.
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
 const I={
-pl:{sub:'%a aktywnych · %t razem',search:'Szukaj (numer, opis, obiekt, osoba…)',active:'Aktywne',hist:'Historia zmian',histAll:'Historia zmian',histNone:'Brak zmian.',ev:{prio:'Priorytet',status:'Status',whoAdd:'Przydzielono',whoDel:'Zdjęto z pracy',favOn:'Dodano do ulubionych',favOff:'Usunięto z ulubionych',need:'Czego potrzeba',note:'Komentarz',ext:'Nazwa firmy',add:'Dodano pracę',pdf:'Dodano pracę z PDF'},ext:'🏢 Firma zewnętrzna',extName:'Nazwa firmy',sort:'Sortuj:',sPrio:'Priorytet',sDate:'Termin',sNum:'Numer #',fav:'⭐ Ulubione',mine:'👤 Przydzielone mi',all:'Wszystkie',done:'Zrobione',none:'Brak prac dla tych filtrów.',
+pl:{ign:'🚫 Ignorowane',ignBtn:'🚫 Ignoruj (ukryj z listy)',unIgn:'↩ Przywróć na listę',sub:'%a aktywnych · %t razem',search:'Szukaj (numer, opis, obiekt, osoba…)',active:'Aktywne',hist:'Historia zmian',histAll:'Historia zmian',histNone:'Brak zmian.',ev:{ignOn:'Przeniesiono do ignorowanych',ignOff:'Przywrócono z ignorowanych',prio:'Priorytet',status:'Status',whoAdd:'Przydzielono',whoDel:'Zdjęto z pracy',favOn:'Dodano do ulubionych',favOff:'Usunięto z ulubionych',need:'Czego potrzeba',note:'Komentarz',ext:'Nazwa firmy',add:'Dodano pracę',pdf:'Dodano pracę z PDF'},ext:'🏢 Firma zewnętrzna',extName:'Nazwa firmy',sort:'Sortuj:',sPrio:'Priorytet',sDate:'Termin',sNum:'Numer #',fav:'⭐ Ulubione',mine:'👤 Przydzielone mi',all:'Wszystkie',done:'Zrobione',none:'Brak prac dla tych filtrów.',
  pr:{high:'🔴 Wysoki',med:'🟠 Średni',low:'🟢 Niski',no:'brak'},st:{todo:'Do zrobienia',doing:'W trakcie',wait:'Czeka (materiał/osoba)',done:'Zrobione'},
  lPr:'Priorytet',lSt:'Status',lWho:'Przydzieleni pracownicy',lNeed:'🧰 Czego potrzeba do wykonania',phNeed:'materiały, narzędzia, osoby, zgoda, czas…',lNote:'💬 Komentarz',
  rep:'Zgłosił',term:'Termin',egSt:'Status EG',resp:'odpowiedzialny',own:'własna praca',openEg:'Otwórz w EG ↗',del:'Usuń',delQ:'Usunąć tę pracę na stałe? Zniknie też z historii.',due:'do',
  nHead:'Nowa praca',nT:'Tytuł',nO:'Obiekt / miejsce',nD:'Opis',cancel:'Anuluj',add:'Dodaj',needT:'Podaj tytuł',orig:'Oryginał',tr:'tłumaczenie automatyczne',delIn:'Zniknie za %n dn. (zrobione)',
  pdfRead:'Czytam PDF…',pdfOk:'Dodano pracę z PDF (WO %n).',pdfDup:'Praca WO %n już jest w Planerze.',pdfFail:'Nie udało się odczytać PDF.',photos:'Zdjęcia',err:'Błąd'},
-en:{sub:'%a active · %t total',search:'Search (number, description, area, person…)',active:'Active',hist:'Change history',histAll:'Change history',histNone:'No changes.',ev:{prio:'Priority',status:'Status',whoAdd:'Assigned',whoDel:'Unassigned',favOn:'Added to favourites',favOff:'Removed from favourites',need:'What is needed',note:'Comment',ext:'Company name',add:'Job added',pdf:'Job added from PDF'},ext:'🏢 External company',extName:'Company name',sort:'Sort:',sPrio:'Priority',sDate:'Deadline',sNum:'Number #',fav:'⭐ Favourites',mine:'👤 Assigned to me',all:'All',done:'Done',none:'No jobs match these filters.',
+en:{ign:'🚫 Ignored',ignBtn:'🚫 Ignore (hide from list)',unIgn:'↩ Restore to list',sub:'%a active · %t total',search:'Search (number, description, area, person…)',active:'Active',hist:'Change history',histAll:'Change history',histNone:'No changes.',ev:{ignOn:'Moved to ignored',ignOff:'Restored from ignored',prio:'Priority',status:'Status',whoAdd:'Assigned',whoDel:'Unassigned',favOn:'Added to favourites',favOff:'Removed from favourites',need:'What is needed',note:'Comment',ext:'Company name',add:'Job added',pdf:'Job added from PDF'},ext:'🏢 External company',extName:'Company name',sort:'Sort:',sPrio:'Priority',sDate:'Deadline',sNum:'Number #',fav:'⭐ Favourites',mine:'👤 Assigned to me',all:'All',done:'Done',none:'No jobs match these filters.',
  pr:{high:'🔴 High',med:'🟠 Medium',low:'🟢 Low',no:'none'},st:{todo:'To do',doing:'In progress',wait:'Waiting (material/person)',done:'Done'},
  lPr:'Priority',lSt:'Status',lWho:'Assigned workers',lNeed:'🧰 What is needed to do it',phNeed:'materials, tools, people, permission, time…',lNote:'💬 Comment',
  rep:'Reported by',term:'Deadline',egSt:'EG status',resp:'responsible',own:'own job',openEg:'Open in EG ↗',del:'Delete',delQ:'Delete this job permanently?',due:'by',
  nHead:'New job',nT:'Title',nO:'Area / place',nD:'Description',cancel:'Cancel',add:'Add',needT:'Enter a title',orig:'Original',tr:'automatic translation',delIn:'Disappears in %n d (done)',
  pdfRead:'Reading PDF…',pdfOk:'Job added from PDF (WO %n).',pdfDup:'Job WO %n is already in Planner.',pdfFail:'Could not read the PDF.',photos:'Photos',err:'Error'},
-no:{sub:'%a aktive · %t totalt',search:'Søk (nummer, beskrivelse, område, person…)',active:'Aktive',hist:'Endringshistorikk',histAll:'Endringshistorikk',histNone:'Ingen endringer.',ev:{prio:'Prioritet',status:'Status',whoAdd:'Tildelt',whoDel:'Fjernet fra jobben',favOn:'Lagt til i favoritter',favOff:'Fjernet fra favoritter',need:'Hva trengs',note:'Kommentar',ext:'Bedriftsnavn',add:'Jobb lagt til',pdf:'Jobb lagt til fra PDF'},ext:'🏢 Ekstern bedrift',extName:'Navn på bedrift',sort:'Sorter:',sPrio:'Prioritet',sDate:'Frist',sNum:'Nummer #',fav:'⭐ Favoritter',mine:'👤 Tildelt meg',all:'Alle',done:'Ferdig',none:'Ingen jobber for disse filtrene.',
+no:{ign:'🚫 Ignorert',ignBtn:'🚫 Ignorer (skjul fra listen)',unIgn:'↩ Gjenopprett til listen',sub:'%a aktive · %t totalt',search:'Søk (nummer, beskrivelse, område, person…)',active:'Aktive',hist:'Endringshistorikk',histAll:'Endringshistorikk',histNone:'Ingen endringer.',ev:{ignOn:'Flyttet til ignorerte',ignOff:'Gjenopprettet fra ignorerte',prio:'Prioritet',status:'Status',whoAdd:'Tildelt',whoDel:'Fjernet fra jobben',favOn:'Lagt til i favoritter',favOff:'Fjernet fra favoritter',need:'Hva trengs',note:'Kommentar',ext:'Bedriftsnavn',add:'Jobb lagt til',pdf:'Jobb lagt til fra PDF'},ext:'🏢 Ekstern bedrift',extName:'Navn på bedrift',sort:'Sorter:',sPrio:'Prioritet',sDate:'Frist',sNum:'Nummer #',fav:'⭐ Favoritter',mine:'👤 Tildelt meg',all:'Alle',done:'Ferdig',none:'Ingen jobber for disse filtrene.',
  pr:{high:'🔴 Høy',med:'🟠 Middels',low:'🟢 Lav',no:'ingen'},st:{todo:'Å gjøre',doing:'Pågår',wait:'Venter (materiell/person)',done:'Ferdig'},
  lPr:'Prioritet',lSt:'Status',lWho:'Tildelte arbeidere',lNeed:'🧰 Hva trengs for å utføre',phNeed:'materiell, verktøy, folk, tillatelse, tid…',lNote:'💬 Kommentar',
  rep:'Meldt av',term:'Frist',egSt:'EG-status',resp:'ansvarlig',own:'egen jobb',openEg:'Åpne i EG ↗',del:'Slett',delQ:'Slette denne jobben for godt?',due:'innen',
@@ -125,6 +125,7 @@ async function queueTr(j){const L=lang,key=j.nr+'|'+L;if(trBusy.has(key))return;
 /* ---- lista ---- */
 const dueOf=j=>j.eg.to||'9999';
 function passes(j){const m=my(j),s=m.status||'todo',q=$('q').value.trim().toLowerCase();
+ if(f==='ign')return !!m.ign&&(!q||[j.nr,j.eg.title,j.eg.titlePl,objOf(j)].join(' ').toLowerCase().includes(q));if(m.ign)return false;
  if(f==='active'&&s==='done')return false;if(f==='done'&&s!=='done')return false;if(f==='fav'&&!m.fav)return false;if(f==='mine'&&(s==='done'||!(m.who||[]).includes('Daniel')))return false;
  if(q){const hay=[j.nr,j.eg.title,j.eg.titlePl,j.eg.titleEn,j.eg.desc,objOf(j),(m.who||[]).map(wl).join(' '),m.extName,m.need,m.note,j.eg.createdBy].join(' ').toLowerCase();if(!hay.includes(q))return false}return true}
 let sortKey=(()=>{try{return localStorage.getItem('planer-sort')||'prio'}catch(e){return 'prio'}})(),sortDir=(()=>{try{return Number(localStorage.getItem('planer-dir'))||1}catch(e){return 1}})();
@@ -149,11 +150,11 @@ function card(j){const T=t(),m=my(j),s=m.status||'todo',p=m.prio||'',op=open.has
   <label>${T.lNeed}</label><textarea data-t="need" placeholder="${esc(T.phNeed)}">${esc(m.need||'')}</textarea>
   <label>${T.lNote}</label><textarea data-t="note">${esc(m.note||'')}</textarea>
   ${(m.log&&m.log.length)?`<details style="margin-top:12px"><summary class="muted" style="cursor:pointer">🕘 ${T.hist} (${m.log.length})</summary><div style="font-size:13px;line-height:1.7;margin-top:6px">${[...m.log].reverse().map(l=>`<div><span class="muted">${fdt(l.t)} · ${esc(l.by)}</span> — ${esc(evText(l))}</div>`).join('')}</div></details>`:''}
-  <div style="margin-top:10px"><button class="btn red" data-del>🗑 ${T.del}</button></div></div>`}
+  <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-ign>${m.ign?T.unIgn:T.ignBtn}</button><button class="btn red" data-del>🗑 ${T.del}</button></div></div>`}
  return h+'</div>'}
 function applyText(){const T=t();paintSort();document.documentElement.lang=lang==='no'?'nb':lang;$('q').placeholder=T.search;document.querySelectorAll('#chips .chip').forEach(b=>b.textContent=T[b.dataset.f]);
  $('nHead').textContent=T.nHead;$('nLt').textContent=T.nT;$('nLo').textContent=T.nO;$('nLd').textContent=T.nD;$('nCancel').textContent=T.cancel;$('nSave').textContent=T.add}
-function render(){const T=t(),act=jobs.filter(j=>(my(j).status||'todo')!=='done').length;$('sub').textContent=T.sub.replace('%a',act).replace('%t',jobs.length);
+function render(){const T=t(),vj=jobs.filter(j=>!my(j).ign),act=vj.filter(j=>(my(j).status||'todo')!=='done').length;$('sub').textContent=T.sub.replace('%a',act).replace('%t',vj.length);
  const list=jobs.filter(passes).sort(cmp);$('list').innerHTML=list.length?list.map(card).join(''):`<p class="muted" style="text-align:center;padding:30px">${T.none}</p>`}
 $('chips').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;f=b.dataset.f;document.querySelectorAll('#chips .chip').forEach(x=>x.classList.toggle('on',x===b));render()};
 $('q').addEventListener('input',render);
@@ -162,6 +163,7 @@ $('list').addEventListener('click',async e=>{
  const ph=e.target.closest('[data-ph]');if(ph){openViewer(ph.src);return}
  const c=e.target.closest('.card');if(!c)return;const j=jobs.find(x=>x.nr===c.dataset.nr);if(!j)return;
  if(e.target.closest('[data-star]')){my(j).fav=!my(j).fav;logc(j,my(j).fav?'favOn':'favOff');save(j);render();return}
+ if(e.target.closest('[data-ign]')){my(j).ign=!my(j).ign;logc(j,my(j).ign?'ignOn':'ignOff');save(j);render();return}
  if(e.target.closest('[data-del]')){if(!confirm(t().delQ))return;if(await removeJob(j))render();return}
  const seg=e.target.closest('.seg button');
  if(seg){const k=seg.parentElement.dataset.k,v=seg.dataset.v,m=my(j);if(k==='who'){const a=new Set(m.who||[]);if(a.has(v)){a.delete(v);logc(j,'whoDel','',v)}else{a.add(v);logc(j,'whoAdd','',v)}m.who=[...a]}else{const old=m[k]||(k==='status'?'todo':'');if(old!==v)logc(j,k,old,v);m[k]=v;if(k==='status'){if(v==='done')m.doneAt=new Date().toISOString();else delete m.doneAt}}save(j);render();return}
@@ -238,7 +240,7 @@ if(parent!==window)try{parent.postMessage({type:'vf-language-request'},'*')}catc
  try{const {data}=await db.from('profiles').select('full_name');const n=(data||[]).map(p=>String(p.full_name||'').split(' ')[0]).filter(Boolean);workers=[...new Set([...workers,...n])].filter(w=>w!=='Karen')}catch(e){}
  const {data,error}=await db.from('planner_jobs').select('*');if(error){$('list').innerHTML='<p class="muted">'+esc(error.message)+'</p>';return}
  jobs=(data||[]).map(r=>({nr:r.nr,eg:r.eg||{},my:r.my||{},manual:!!r.manual}));
- for(const j of [...jobs]){const m=my(j);if(m.status==='done'){if(!m.doneAt){m.doneAt=new Date().toISOString();save(j)}else if(Date.now()-new Date(m.doneAt).getTime()>KEEP*864e5)await removeJob(j)}}
+ for(const j of [...jobs]){const m=my(j);if(m.status==='done'&&!m.ign){if(!m.doneAt){m.doneAt=new Date().toISOString();save(j)}else if(Date.now()-new Date(m.doneAt).getTime()>KEEP*864e5)await removeJob(j)}}
  render()})();
 </script>
 </body></html>
