@@ -57,14 +57,15 @@ label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
 </style>
 </head>
 <body><main class="app">
-<header class="top"><button class="iconbtn" id="homeBtn" aria-label="Lobby">🏠</button><div style="flex:1"><h1>Planer</h1><small id="sub"></small></div><label class="hdrBtn" id="pdfLbl" title="PDF">📄<input id="pdfIn" type="file" accept="application/pdf,.pdf" class="hidden"></label><button class="iconbtn" id="addBtn" aria-label="+">＋</button></header>
+<header class="top"><button class="iconbtn" id="homeBtn" aria-label="Lobby">🏠</button><div style="flex:1"><h1>Planer</h1><small id="sub"></small></div><button class="iconbtn" id="histBtn" aria-label="hist">🕘</button><label class="hdrBtn" id="pdfLbl" title="PDF">📄<input id="pdfIn" type="file" accept="application/pdf,.pdf" class="hidden"></label><button class="iconbtn" id="addBtn" aria-label="+">＋</button></header>
 <div class="bar"><input id="q" type="search"><div class="chips" id="chips"><button class="chip on" data-f="active"></button><button class="chip" data-f="fav"></button><button class="chip" data-f="mine"></button><button class="chip" data-f="all"></button><button class="chip" data-f="done"></button></div></div>
 <div class="chips" id="sorts" style="margin:0 0 8px"><span class="muted" id="sortLbl" style="align-self:center;font-size:13px;margin-right:2px"></span><button class="chip on" data-s="prio"></button><button class="chip" data-s="date"></button><button class="chip" data-s="num"></button></div>
 <div id="note" class="muted" style="font-size:13px;margin:0 2px 8px"></div>
 <div id="list"></div>
-<footer class="appFooter">Planer v1.3.1<br>Created and designed by: <a href="https://dwsystem.eu" target="_blank" rel="noopener">DWSystem</a></footer>
+<footer class="appFooter">Planer v1.4.0<br>Created and designed by: <a href="https://dwsystem.eu" target="_blank" rel="noopener">DWSystem</a></footer>
 </main>
 <div class="modal" id="addModal"><div class="sheet"><h2 id="nHead" style="margin:0 0 6px"></h2><label id="nLt"></label><input id="nTitle" maxlength="140"><label id="nLo"></label><input id="nObj" maxlength="80" placeholder="VF.50 Pakkeri"><label id="nLd"></label><textarea id="nDesc"></textarea><div style="display:flex;gap:8px;margin-top:14px"><button class="btn" id="nCancel" style="flex:1"></button><button class="btn primary" id="nSave" style="flex:1"></button></div></div></div>
+<div class="modal" id="histModal"><div class="sheet"><div style="display:flex;justify-content:space-between;align-items:center"><h2 id="histTitle" style="margin:0"></h2><button class="btn" id="histClose">✕</button></div><div id="histList" style="margin-top:10px;font-size:13px;line-height:1.6"></div></div></div>
 <div id="viewer"><button type="button" aria-label="x">✕</button><img alt=""></div>
 <div class="toast" id="toast"></div>
 <script>
@@ -74,19 +75,19 @@ const OWNER='16694995-03ae-48dc-b1cb-050b32b1a915',EG='https://alsakerfjordbruk.
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
 const I={
-pl:{sub:'%a aktywnych · %t razem',search:'Szukaj (numer, opis, obiekt, osoba…)',active:'Aktywne',ext:'🏢 Firma zewnętrzna',extName:'Nazwa firmy',sort:'Sortuj:',sPrio:'Priorytet',sDate:'Termin',sNum:'Numer #',fav:'⭐ Ulubione',mine:'👤 Przydzielone mi',all:'Wszystkie',done:'Zrobione',none:'Brak prac dla tych filtrów.',
+pl:{sub:'%a aktywnych · %t razem',search:'Szukaj (numer, opis, obiekt, osoba…)',active:'Aktywne',hist:'Historia zmian',histAll:'Historia zmian',histNone:'Brak zmian.',ev:{prio:'Priorytet',status:'Status',whoAdd:'Przydzielono',whoDel:'Zdjęto z pracy',favOn:'Dodano do ulubionych',favOff:'Usunięto z ulubionych',need:'Czego potrzeba',note:'Komentarz',ext:'Nazwa firmy',add:'Dodano pracę',pdf:'Dodano pracę z PDF'},ext:'🏢 Firma zewnętrzna',extName:'Nazwa firmy',sort:'Sortuj:',sPrio:'Priorytet',sDate:'Termin',sNum:'Numer #',fav:'⭐ Ulubione',mine:'👤 Przydzielone mi',all:'Wszystkie',done:'Zrobione',none:'Brak prac dla tych filtrów.',
  pr:{high:'🔴 Wysoki',med:'🟠 Średni',low:'🟢 Niski',no:'brak'},st:{todo:'Do zrobienia',doing:'W trakcie',wait:'Czeka (materiał/osoba)',done:'Zrobione'},
  lPr:'Priorytet',lSt:'Status',lWho:'Przydzieleni pracownicy',lNeed:'🧰 Czego potrzeba do wykonania',phNeed:'materiały, narzędzia, osoby, zgoda, czas…',lNote:'💬 Komentarz',
  rep:'Zgłosił',term:'Termin',egSt:'Status EG',resp:'odpowiedzialny',own:'własna praca',openEg:'Otwórz w EG ↗',del:'Usuń',delQ:'Usunąć tę pracę?',due:'do',
  nHead:'Nowa praca',nT:'Tytuł',nO:'Obiekt / miejsce',nD:'Opis',cancel:'Anuluj',add:'Dodaj',needT:'Podaj tytuł',orig:'Oryginał',tr:'tłumaczenie automatyczne',delIn:'Zniknie za %n dn. (zrobione)',
  pdfRead:'Czytam PDF…',pdfOk:'Dodano pracę z PDF (WO %n).',pdfDup:'Praca WO %n już jest w Planerze.',pdfFail:'Nie udało się odczytać PDF.',photos:'Zdjęcia',err:'Błąd'},
-en:{sub:'%a active · %t total',search:'Search (number, description, area, person…)',active:'Active',ext:'🏢 External company',extName:'Company name',sort:'Sort:',sPrio:'Priority',sDate:'Deadline',sNum:'Number #',fav:'⭐ Favourites',mine:'👤 Assigned to me',all:'All',done:'Done',none:'No jobs match these filters.',
+en:{sub:'%a active · %t total',search:'Search (number, description, area, person…)',active:'Active',hist:'Change history',histAll:'Change history',histNone:'No changes.',ev:{prio:'Priority',status:'Status',whoAdd:'Assigned',whoDel:'Unassigned',favOn:'Added to favourites',favOff:'Removed from favourites',need:'What is needed',note:'Comment',ext:'Company name',add:'Job added',pdf:'Job added from PDF'},ext:'🏢 External company',extName:'Company name',sort:'Sort:',sPrio:'Priority',sDate:'Deadline',sNum:'Number #',fav:'⭐ Favourites',mine:'👤 Assigned to me',all:'All',done:'Done',none:'No jobs match these filters.',
  pr:{high:'🔴 High',med:'🟠 Medium',low:'🟢 Low',no:'none'},st:{todo:'To do',doing:'In progress',wait:'Waiting (material/person)',done:'Done'},
  lPr:'Priority',lSt:'Status',lWho:'Assigned workers',lNeed:'🧰 What is needed to do it',phNeed:'materials, tools, people, permission, time…',lNote:'💬 Comment',
  rep:'Reported by',term:'Deadline',egSt:'EG status',resp:'responsible',own:'own job',openEg:'Open in EG ↗',del:'Delete',delQ:'Delete this job?',due:'by',
  nHead:'New job',nT:'Title',nO:'Area / place',nD:'Description',cancel:'Cancel',add:'Add',needT:'Enter a title',orig:'Original',tr:'automatic translation',delIn:'Disappears in %n d (done)',
  pdfRead:'Reading PDF…',pdfOk:'Job added from PDF (WO %n).',pdfDup:'Job WO %n is already in Planner.',pdfFail:'Could not read the PDF.',photos:'Photos',err:'Error'},
-no:{sub:'%a aktive · %t totalt',search:'Søk (nummer, beskrivelse, område, person…)',active:'Aktive',ext:'🏢 Ekstern bedrift',extName:'Navn på bedrift',sort:'Sorter:',sPrio:'Prioritet',sDate:'Frist',sNum:'Nummer #',fav:'⭐ Favoritter',mine:'👤 Tildelt meg',all:'Alle',done:'Ferdig',none:'Ingen jobber for disse filtrene.',
+no:{sub:'%a aktive · %t totalt',search:'Søk (nummer, beskrivelse, område, person…)',active:'Aktive',hist:'Endringshistorikk',histAll:'Endringshistorikk',histNone:'Ingen endringer.',ev:{prio:'Prioritet',status:'Status',whoAdd:'Tildelt',whoDel:'Fjernet fra jobben',favOn:'Lagt til i favoritter',favOff:'Fjernet fra favoritter',need:'Hva trengs',note:'Kommentar',ext:'Bedriftsnavn',add:'Jobb lagt til',pdf:'Jobb lagt til fra PDF'},ext:'🏢 Ekstern bedrift',extName:'Navn på bedrift',sort:'Sorter:',sPrio:'Prioritet',sDate:'Frist',sNum:'Nummer #',fav:'⭐ Favoritter',mine:'👤 Tildelt meg',all:'Alle',done:'Ferdig',none:'Ingen jobber for disse filtrene.',
  pr:{high:'🔴 Høy',med:'🟠 Middels',low:'🟢 Lav',no:'ingen'},st:{todo:'Å gjøre',doing:'Pågår',wait:'Venter (materiell/person)',done:'Ferdig'},
  lPr:'Prioritet',lSt:'Status',lWho:'Tildelte arbeidere',lNeed:'🧰 Hva trengs for å utføre',phNeed:'materiell, verktøy, folk, tillatelse, tid…',lNote:'💬 Kommentar',
  rep:'Meldt av',term:'Frist',egSt:'EG-status',resp:'ansvarlig',own:'egen jobb',openEg:'Åpne i EG ↗',del:'Slett',delQ:'Slette denne jobben?',due:'innen',
@@ -98,7 +99,12 @@ const t=()=>I[lang],ucf=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const PRW={high:0,med:1,low:2,'':3};
 let jobs=[],workers=['Daniel','Adam','Kenneth','Kevin','Tobias'],f='active',open=new Set();
 const toast=m=>{const x=$('toast');x.textContent=m;x.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>x.style.display='none',2600)};
-const my=j=>j.my||(j.my={});const wl=w=>w==='__ext'?t().ext:w;
+const my=j=>j.my||(j.my={});const wl=w=>w==='__ext'?t().ext:w;let byName='Daniel';
+function logc(j,ty,a,b){const m=my(j);(m.log=m.log||[]).push({t:new Date().toISOString(),by:byName,ty,a:a==null?'':String(a),b:b==null?'':String(b)});if(m.log.length>80)m.log=m.log.slice(-80)}
+function evText(l){const T=t(),n=T.ev[l.ty]||l.ty;const pv=v=>v?(T.pr[v]||v):T.pr.no,sv=v=>T.st[v]||v;
+ if(l.ty==='prio')return `${n}: ${pv(l.a)} → ${pv(l.b)}`;if(l.ty==='status')return `${n}: ${sv(l.a)} → ${sv(l.b)}`;
+ if(l.ty==='whoAdd'||l.ty==='whoDel')return `${n}: ${wl(l.b)}`;if(l.ty==='need'||l.ty==='note'||l.ty==='ext')return `${n}: ${l.b?'“'+l.b.slice(0,70)+(l.b.length>70?'…':'')+'”':'—'}`;return n}
+const fdt=iso=>{const d=new Date(iso),p=n=>String(n).padStart(2,'0');return p(d.getDate())+'.'+p(d.getMonth()+1)+' '+p(d.getHours())+':'+p(d.getMinutes())}
 const dm=s=>s?s.slice(8,10)+'.'+s.slice(5,7)+'.'+s.slice(2,4):'';
 const objOf=j=>j.eg.obj||'—';
 const photoUrl=(j,i)=>SB_URL+'/storage/v1/object/public/'+BUCKET+'/planer/'+encodeURIComponent(j.nr)+'/'+i+'.jpg';
@@ -142,6 +148,7 @@ function card(j){const T=t(),m=my(j),s=m.status||'todo',p=m.prio||'',op=open.has
   ${who.includes('__ext')?`<input data-t="extName" maxlength="80" placeholder="${esc(T.extName)}" value="${esc(m.extName||'')}" style="margin-top:8px">`:''}
   <label>${T.lNeed}</label><textarea data-t="need" placeholder="${esc(T.phNeed)}">${esc(m.need||'')}</textarea>
   <label>${T.lNote}</label><textarea data-t="note">${esc(m.note||'')}</textarea>
+  ${(m.log&&m.log.length)?`<details style="margin-top:12px"><summary class="muted" style="cursor:pointer">🕘 ${T.hist} (${m.log.length})</summary><div style="font-size:13px;line-height:1.7;margin-top:6px">${[...m.log].reverse().map(l=>`<div><span class="muted">${fdt(l.t)} · ${esc(l.by)}</span> — ${esc(evText(l))}</div>`).join('')}</div></details>`:''}
   ${j.manual?`<div style="margin-top:10px"><button class="btn red" data-del>${T.del}</button></div>`:''}</div>`}
  return h+'</div>'}
 function applyText(){const T=t();paintSort();document.documentElement.lang=lang==='no'?'nb':lang;$('q').placeholder=T.search;document.querySelectorAll('#chips .chip').forEach(b=>b.textContent=T[b.dataset.f]);
@@ -154,17 +161,20 @@ async function removeJob(j){const pics=j.eg.pics||0;if(pics){try{await db.storag
 $('list').addEventListener('click',async e=>{
  const ph=e.target.closest('[data-ph]');if(ph){openViewer(ph.src);return}
  const c=e.target.closest('.card');if(!c)return;const j=jobs.find(x=>x.nr===c.dataset.nr);if(!j)return;
- if(e.target.closest('[data-star]')){my(j).fav=!my(j).fav;save(j);render();return}
+ if(e.target.closest('[data-star]')){my(j).fav=!my(j).fav;logc(j,my(j).fav?'favOn':'favOff');save(j);render();return}
  if(e.target.closest('[data-del]')){if(!confirm(t().delQ))return;if(await removeJob(j))render();return}
  const seg=e.target.closest('.seg button');
- if(seg){const k=seg.parentElement.dataset.k,v=seg.dataset.v,m=my(j);if(k==='who'){const a=new Set(m.who||[]);a.has(v)?a.delete(v):a.add(v);m.who=[...a]}else{m[k]=v;if(k==='status'){if(v==='done')m.doneAt=new Date().toISOString();else delete m.doneAt}}save(j);render();return}
+ if(seg){const k=seg.parentElement.dataset.k,v=seg.dataset.v,m=my(j);if(k==='who'){const a=new Set(m.who||[]);if(a.has(v)){a.delete(v);logc(j,'whoDel','',v)}else{a.add(v);logc(j,'whoAdd','',v)}m.who=[...a]}else{const old=m[k]||(k==='status'?'todo':'');if(old!==v)logc(j,k,old,v);m[k]=v;if(k==='status'){if(v==='done')m.doneAt=new Date().toISOString();else delete m.doneAt}}save(j);render();return}
  if(e.target.closest('[data-tog]')){open.has(j.nr)?open.delete(j.nr):open.add(j.nr);render()}});
-$('list').addEventListener('change',e=>{const x=e.target.closest('textarea[data-t],input[data-t]');if(!x)return;const c=x.closest('.card'),j=jobs.find(q=>q.nr===c.dataset.nr);if(!j)return;my(j)[x.dataset.t]=x.value.trim();save(j);const top=window.scrollY;render();window.scrollTo(0,top)});
+$('list').addEventListener('change',e=>{const x=e.target.closest('textarea[data-t],input[data-t]');if(!x)return;const c=x.closest('.card'),j=jobs.find(q=>q.nr===c.dataset.nr);if(!j)return;{const k=x.dataset.t,nv=x.value.trim();if((my(j)[k]||'')!==nv)logc(j,k,'',nv);my(j)[k]=nv}save(j);const top=window.scrollY;render();window.scrollTo(0,top)});
 /* ---- nowa praca ---- */
 $('addBtn').onclick=()=>{$('nTitle').value=$('nObj').value=$('nDesc').value='';$('addModal').classList.add('open');setTimeout(()=>$('nTitle').focus(),50)};
+$('histBtn').onclick=()=>{const T=t(),all=[];for(const j of jobs)for(const l of (my(j).log||[]))all.push({j,l});all.sort((a,b)=>b.l.t.localeCompare(a.l.t));
+ $('histTitle').textContent='🕘 '+T.histAll;$('histList').innerHTML=all.length?all.slice(0,150).map(({j,l})=>`<div data-hj="${esc(j.nr)}" style="padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer"><span class="muted">${fdt(l.t)} · ${esc(l.by)}</span><br><b>#${esc(j.nr)} ${esc(txt(j,'t'))}</b><br>${esc(evText(l))}</div>`).join(''):`<p class="muted">${T.histNone}</p>`;$('histModal').classList.add('open')};
+$('histClose').onclick=()=>$('histModal').classList.remove('open');$('histModal').addEventListener('click',e=>{if(e.target===$('histModal'))$('histModal').classList.remove('open');const h=e.target.closest('[data-hj]');if(h){open.add(h.dataset.hj);f='all';document.querySelectorAll('#chips .chip').forEach(x=>x.classList.toggle('on',x.dataset.f==='all'));$('q').value=h.dataset.hj;$('histModal').classList.remove('open');render()}});
 $('nCancel').onclick=()=>$('addModal').classList.remove('open');
 $('nSave').onclick=async()=>{const ti=$('nTitle').value.trim();if(!ti)return toast(t().needT);const desc=$('nDesc').value.trim(),nr='M'+Date.now(),src=detect(ti+' '+desc)||lang;
- const j={nr,manual:true,my:{},eg:{title:ti,obj:$('nObj').value.trim()||null,desc:desc||null,created:new Date().toISOString().slice(0,10),createdBy:'Daniel',src}};await save(j);jobs.unshift(j);open.add(nr);$('addModal').classList.remove('open');render()};
+ const j={nr,manual:true,my:{},eg:{title:ti,obj:$('nObj').value.trim()||null,desc:desc||null,created:new Date().toISOString().slice(0,10),createdBy:'Daniel',src}};logc(j,'add');await save(j);jobs.unshift(j);open.add(nr);$('addModal').classList.remove('open');render()};
 /* ---- import z PDF (jak w Pracach) ---- */
 const lat=b=>{let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return s};
 async function inflate(u8){const ds=new DecompressionStream('deflate');const w=ds.writable.getWriter();w.write(u8);w.close();return new Uint8Array(await new Response(ds.readable).arrayBuffer())}
@@ -205,7 +215,7 @@ $('pdfIn').addEventListener('change',async e=>{const file=e.target.files[0];e.ta
   const pm=String(d.meta.prio||'').match(/\d/),prio=pm?(pm[0]==='1'?'high':pm[0]==='2'?'med':''):'';
   const j={nr,manual:!d.wo,my:prio?{prio}:{},eg:{title,desc:desc||null,obj:loc||null,created:new Date().toISOString().slice(0,10),createdBy:'',from:isoD(d.meta.from),to:isoD(d.meta.to),resp:d.meta.resp||null,egPrio:pm?pm[0]:null,pics:ok||null,src:detect(title+' '+desc)||'no',wf:d.wo?'Utworzone':null,pdf:true}};
   Object.keys(j.eg).forEach(k=>j.eg[k]==null&&delete j.eg[k]);
-  await save(j);jobs.unshift(j);open.add(nr);$('note').textContent='';render();toast(t().pdfOk.replace('%n',d.wo||'?'));window.scrollTo(0,0)
+  logc(j,'pdf');await save(j);jobs.unshift(j);open.add(nr);$('note').textContent='';render();toast(t().pdfOk.replace('%n',d.wo||'?'));window.scrollTo(0,0)
  }catch(x){console.warn(x);$('note').textContent='';toast(t().pdfFail)}});
 /* ---- podgląd zdjęcia pełny ekran + zoom ---- */
 {const o=$('viewer'),im=o.querySelector('img');let sc=1,tx=0,ty=0,moved=false,lastTap=0;const pts=new Map();let d0=0,sc0=1,sx=0,sy=0,tx0=0,ty0=0;
@@ -224,6 +234,7 @@ if(parent!==window)try{parent.postMessage({type:'vf-language-request'},'*')}catc
 /* ---- start + sprzątanie zrobionych po 30 dniach ---- */
 (async()=>{applyText();
  const {data:{session}}=await db.auth.getSession();if(!session||session.user.id!==OWNER)return location.href=new URL('../',location.href).href;
+ try{const {data:me}=await db.from('profiles').select('full_name').eq('id',session.user.id).maybeSingle();if(me&&me.full_name)byName=String(me.full_name).split(' ')[0]}catch(e){}
  try{const {data}=await db.from('profiles').select('full_name');const n=(data||[]).map(p=>String(p.full_name||'').split(' ')[0]).filter(Boolean);workers=[...new Set([...workers,...n])].filter(w=>w!=='Karen')}catch(e){}
  const {data,error}=await db.from('planner_jobs').select('*');if(error){$('list').innerHTML='<p class="muted">'+esc(error.message)+'</p>';return}
  jobs=(data||[]).map(r=>({nr:r.nr,eg:r.eg||{},my:r.my||{},manual:!!r.manual}));
