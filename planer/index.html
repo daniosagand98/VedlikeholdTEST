@@ -58,10 +58,10 @@ label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
 </head>
 <body><main class="app">
 <header class="top"><button class="iconbtn" id="homeBtn" aria-label="Lobby">🏠</button><div style="flex:1"><h1>Planer</h1><small id="sub"></small></div><label class="hdrBtn" id="pdfLbl" title="PDF">📄<input id="pdfIn" type="file" accept="application/pdf,.pdf" class="hidden"></label><button class="iconbtn" id="addBtn" aria-label="+">＋</button></header>
-<div class="bar"><input id="q" type="search"><div class="chips" id="chips"><button class="chip on" data-f="active"></button><button class="chip" data-f="fav"></button><button class="chip" data-f="all"></button><button class="chip" data-f="done"></button></div></div>
+<div class="bar"><input id="q" type="search"><div class="chips" id="chips"><button class="chip on" data-f="active"></button><button class="chip" data-f="fav"></button><button class="chip" data-f="mine"></button><button class="chip" data-f="all"></button><button class="chip" data-f="done"></button></div></div>
 <div id="note" class="muted" style="font-size:13px;margin:0 2px 8px"></div>
 <div id="list"></div>
-<footer class="appFooter">Planer v1.1.0<br>Created and designed by: <a href="https://dwsystem.eu" target="_blank" rel="noopener">DWSystem</a></footer>
+<footer class="appFooter">Planer v1.1.1<br>Created and designed by: <a href="https://dwsystem.eu" target="_blank" rel="noopener">DWSystem</a></footer>
 </main>
 <div class="modal" id="addModal"><div class="sheet"><h2 id="nHead" style="margin:0 0 6px"></h2><label id="nLt"></label><input id="nTitle" maxlength="140"><label id="nLo"></label><input id="nObj" maxlength="80" placeholder="VF.50 Pakkeri"><label id="nLd"></label><textarea id="nDesc"></textarea><div style="display:flex;gap:8px;margin-top:14px"><button class="btn" id="nCancel" style="flex:1"></button><button class="btn primary" id="nSave" style="flex:1"></button></div></div></div>
 <div id="viewer"><button type="button" aria-label="x">✕</button><img alt=""></div>
@@ -73,19 +73,19 @@ const OWNER='16694995-03ae-48dc-b1cb-050b32b1a915',EG='https://alsakerfjordbruk.
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
 const I={
-pl:{sub:'%a aktywnych · %t razem',search:'Szukaj (numer, opis, obiekt, osoba…)',active:'Aktywne',fav:'⭐ Ulubione',all:'Wszystkie',done:'Zrobione',none:'Brak prac dla tych filtrów.',
+pl:{sub:'%a aktywnych · %t razem',search:'Szukaj (numer, opis, obiekt, osoba…)',active:'Aktywne',fav:'⭐ Ulubione',mine:'👤 Przydzielone mi',all:'Wszystkie',done:'Zrobione',none:'Brak prac dla tych filtrów.',
  pr:{high:'🔴 Wysoki',med:'🟠 Średni',low:'🟢 Niski',no:'brak'},st:{todo:'Do zrobienia',doing:'W trakcie',wait:'Czeka (materiał/osoba)',done:'Zrobione'},
  lPr:'Priorytet',lSt:'Status',lWho:'Przydzieleni pracownicy',lNeed:'🧰 Czego potrzeba do wykonania',phNeed:'materiały, narzędzia, osoby, zgoda, czas…',lNote:'💬 Komentarz',
  rep:'Zgłosił',term:'Termin',egSt:'Status EG',resp:'odpowiedzialny',own:'własna praca',openEg:'Otwórz w EG ↗',del:'Usuń',delQ:'Usunąć tę pracę?',due:'do',
  nHead:'Nowa praca',nT:'Tytuł',nO:'Obiekt / miejsce',nD:'Opis',cancel:'Anuluj',add:'Dodaj',needT:'Podaj tytuł',orig:'Oryginał',tr:'tłumaczenie automatyczne',delIn:'Zniknie za %n dn. (zrobione)',
  pdfRead:'Czytam PDF…',pdfOk:'Dodano pracę z PDF (WO %n).',pdfDup:'Praca WO %n już jest w Planerze.',pdfFail:'Nie udało się odczytać PDF.',photos:'Zdjęcia',err:'Błąd'},
-en:{sub:'%a active · %t total',search:'Search (number, description, area, person…)',active:'Active',fav:'⭐ Favourites',all:'All',done:'Done',none:'No jobs match these filters.',
+en:{sub:'%a active · %t total',search:'Search (number, description, area, person…)',active:'Active',fav:'⭐ Favourites',mine:'👤 Assigned to me',all:'All',done:'Done',none:'No jobs match these filters.',
  pr:{high:'🔴 High',med:'🟠 Medium',low:'🟢 Low',no:'none'},st:{todo:'To do',doing:'In progress',wait:'Waiting (material/person)',done:'Done'},
  lPr:'Priority',lSt:'Status',lWho:'Assigned workers',lNeed:'🧰 What is needed to do it',phNeed:'materials, tools, people, permission, time…',lNote:'💬 Comment',
  rep:'Reported by',term:'Deadline',egSt:'EG status',resp:'responsible',own:'own job',openEg:'Open in EG ↗',del:'Delete',delQ:'Delete this job?',due:'by',
  nHead:'New job',nT:'Title',nO:'Area / place',nD:'Description',cancel:'Cancel',add:'Add',needT:'Enter a title',orig:'Original',tr:'automatic translation',delIn:'Disappears in %n d (done)',
  pdfRead:'Reading PDF…',pdfOk:'Job added from PDF (WO %n).',pdfDup:'Job WO %n is already in Planner.',pdfFail:'Could not read the PDF.',photos:'Photos',err:'Error'},
-no:{sub:'%a aktive · %t totalt',search:'Søk (nummer, beskrivelse, område, person…)',active:'Aktive',fav:'⭐ Favoritter',all:'Alle',done:'Ferdig',none:'Ingen jobber for disse filtrene.',
+no:{sub:'%a aktive · %t totalt',search:'Søk (nummer, beskrivelse, område, person…)',active:'Aktive',fav:'⭐ Favoritter',mine:'👤 Tildelt meg',all:'Alle',done:'Ferdig',none:'Ingen jobber for disse filtrene.',
  pr:{high:'🔴 Høy',med:'🟠 Middels',low:'🟢 Lav',no:'ingen'},st:{todo:'Å gjøre',doing:'Pågår',wait:'Venter (materiell/person)',done:'Ferdig'},
  lPr:'Prioritet',lSt:'Status',lWho:'Tildelte arbeidere',lNeed:'🧰 Hva trengs for å utføre',phNeed:'materiell, verktøy, folk, tillatelse, tid…',lNote:'💬 Kommentar',
  rep:'Meldt av',term:'Frist',egSt:'EG-status',resp:'ansvarlig',own:'egen jobb',openEg:'Åpne i EG ↗',del:'Slett',delQ:'Slette denne jobben?',due:'innen',
@@ -118,7 +118,7 @@ async function queueTr(j){const L=lang,key=j.nr+'|'+L;if(trBusy.has(key))return;
 /* ---- lista ---- */
 const dueOf=j=>j.eg.to||'9999';
 function passes(j){const m=my(j),s=m.status||'todo',q=$('q').value.trim().toLowerCase();
- if(f==='active'&&s==='done')return false;if(f==='done'&&s!=='done')return false;if(f==='fav'&&!m.fav)return false;
+ if(f==='active'&&s==='done')return false;if(f==='done'&&s!=='done')return false;if(f==='fav'&&!m.fav)return false;if(f==='mine'&&(s==='done'||!(m.who||[]).includes('Daniel')))return false;
  if(q){const hay=[j.nr,j.eg.title,j.eg.titlePl,j.eg.titleEn,j.eg.desc,objOf(j),(m.who||[]).join(' '),m.need,m.note,j.eg.createdBy].join(' ').toLowerCase();if(!hay.includes(q))return false}return true}
 const cmp=(a,b)=>{const A=my(a),B=my(b);return PRW[A.prio||'']-PRW[B.prio||'']||(B.fav?1:0)-(A.fav?1:0)||dueOf(a).localeCompare(dueOf(b))};
 function card(j){const T=t(),m=my(j),s=m.status||'todo',p=m.prio||'',op=open.has(j.nr),who=m.who||[],today=new Date().toISOString().slice(0,10),late=j.eg.to&&j.eg.to<today&&s!=='done';
