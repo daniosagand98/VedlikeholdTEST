@@ -63,7 +63,7 @@ label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
 <div class="chips" id="sorts" style="margin:0 0 8px"><span class="muted" id="sortLbl" style="align-self:center;font-size:13px;margin-right:2px"></span><button class="chip on" data-s="prio"></button><button class="chip" data-s="date"></button><button class="chip" data-s="num"></button></div>
 <div id="note" class="muted" style="font-size:13px;margin:0 2px 8px"></div>
 <div id="list"></div>
-<footer class="appFooter">Planer v1.4.4<br>Created and designed by: <a href="https://dwsystem.eu" target="_blank" rel="noopener">DWSystem</a></footer>
+<footer class="appFooter">Planer v1.5.0<br>Created and designed by: <a href="https://dwsystem.eu" target="_blank" rel="noopener">DWSystem</a></footer>
 </main>
 <div class="modal" id="addModal"><div class="sheet"><h2 id="nHead" style="margin:0 0 6px"></h2><label class="btn" id="pdfLbl" style="display:block;text-align:center;margin:8px 0 4px;cursor:pointer;padding:12px">📄 <span id="pdfTxt"></span><input id="pdfIn" type="file" accept="application/pdf,.pdf" class="hidden"></label><label id="nLt"></label><input id="nTitle" maxlength="140"><label id="nLo"></label><input id="nObj" maxlength="80" placeholder="VF.50 Pakkeri"><label id="nLd"></label><textarea id="nDesc"></textarea><div style="display:flex;gap:8px;margin-top:14px"><button class="btn" id="nCancel" style="flex:1"></button><button class="btn primary" id="nSave" style="flex:1"></button></div></div></div>
 <div class="modal" id="histModal"><div class="sheet"><div style="display:flex;justify-content:space-between;align-items:center"><h2 id="histTitle" style="margin:0"></h2><button class="btn" id="histClose">✕</button></div><div id="histList" style="margin-top:10px;font-size:13px;line-height:1.6"></div></div></div>
@@ -76,19 +76,19 @@ const OWNER='16694995-03ae-48dc-b1cb-050b32b1a915',EG='https://alsakerfjordbruk.
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
 const I={
-pl:{ign:'🚫 Ignorowane',ignBtn:'🚫 Ignoruj (ukryj z listy)',unIgn:'↩ Przywróć na listę',sub:'%a aktywnych · %t razem',search:'Szukaj (numer, opis, obiekt, osoba…)',active:'🔥 Aktywne',hist:'Historia zmian',histAll:'Historia zmian',histNone:'Brak zmian.',ev:{ignOn:'Przeniesiono do ignorowanych',ignOff:'Przywrócono z ignorowanych',prio:'Priorytet',status:'Status',whoAdd:'Przydzielono',whoDel:'Zdjęto z pracy',favOn:'Dodano do ulubionych',favOff:'Usunięto z ulubionych',need:'Czego potrzeba',note:'Komentarz',ext:'Nazwa firmy',add:'Dodano pracę',pdf:'Dodano pracę z PDF'},ext:'🏢 Firma zewnętrzna',extName:'Nazwa firmy',sort:'Sortuj:',sPrio:'Priorytet',sDate:'Termin',sNum:'Numer #',fav:'⭐ Ulubione',mine:'👤 Przydzielone mi',all:'📋 Wszystkie',done:'✅ Zrobione',none:'Brak prac dla tych filtrów.',
+pl:{lDesc:'Opis pracy',print:'Drukuj',prPick:'Język wydruku',prWait:'Przygotowuję wydruk…',prPop:'Zablokowano okno wydruku – zezwól na wyskakujące okna.',addW:'＋ Dodaj pracownika',delW:'− Usuń pracownika z listy',addWQ:'Imię nowego pracownika:',delWQ:'Imię pracownika do usunięcia z listy:',trN:'tłumaczenie',ign:'🚫 Ignorowane',ignBtn:'🚫 Ignoruj (ukryj z listy)',unIgn:'↩ Przywróć na listę',sub:'%a aktywnych · %t razem',search:'Szukaj (numer, opis, obiekt, osoba…)',active:'🔥 Aktywne',hist:'Historia zmian',histAll:'Historia zmian',histNone:'Brak zmian.',ev:{ignOn:'Przeniesiono do ignorowanych',ignOff:'Przywrócono z ignorowanych',prio:'Priorytet',status:'Status',whoAdd:'Przydzielono',whoDel:'Zdjęto z pracy',favOn:'Dodano do ulubionych',favOff:'Usunięto z ulubionych',need:'Czego potrzeba',note:'Komentarz',ext:'Nazwa firmy',add:'Dodano pracę',pdf:'Dodano pracę z PDF'},ext:'🏢 Firma zewnętrzna',extName:'Nazwa firmy',sort:'Sortuj:',sPrio:'Priorytet',sDate:'Termin',sNum:'Numer #',fav:'⭐ Ulubione',mine:'👤 Przydzielone mi',all:'📋 Wszystkie',done:'✅ Zrobione',none:'Brak prac dla tych filtrów.',
  pr:{high:'🔴 Wysoki',med:'🟠 Średni',low:'🟢 Niski',no:'brak'},st:{todo:'Do zrobienia',doing:'W trakcie',wait:'Czeka (materiał/osoba)',done:'✅ Zrobione'},
  lPr:'Priorytet',lSt:'Status',lWho:'Przydzieleni pracownicy',lNeed:'🧰 Czego potrzeba do wykonania',phNeed:'materiały, narzędzia, osoby, zgoda, czas…',lNote:'💬 Komentarz',
  rep:'Zgłosił',term:'Termin',egSt:'Status EG',resp:'odpowiedzialny',own:'własna praca',openEg:'Otwórz w EG ↗',del:'Usuń',delQ:'Usunąć tę pracę na stałe? Zniknie też z historii.',due:'do',
  nHead:'Nowa praca',nT:'Tytuł',nO:'Obiekt / miejsce',nD:'Opis',cancel:'Anuluj',add:'Dodaj',needT:'Podaj tytuł',orig:'Oryginał',tr:'tłumaczenie automatyczne',delIn:'Zniknie za %n dn. (zrobione)',
  pdfBtn:'Importuj z raportu PDF',pdfRead:'Czytam PDF…',pdfOk:'Dodano pracę z PDF (WO %n).',pdfDup:'Praca WO %n już jest w Planerze.',pdfFail:'Nie udało się odczytać PDF.',photos:'Zdjęcia',err:'Błąd'},
-en:{ign:'🚫 Ignored',ignBtn:'🚫 Ignore (hide from list)',unIgn:'↩ Restore to list',sub:'%a active · %t total',search:'Search (number, description, area, person…)',active:'🔥 Active',hist:'Change history',histAll:'Change history',histNone:'No changes.',ev:{ignOn:'Moved to ignored',ignOff:'Restored from ignored',prio:'Priority',status:'Status',whoAdd:'Assigned',whoDel:'Unassigned',favOn:'Added to favourites',favOff:'Removed from favourites',need:'What is needed',note:'Comment',ext:'Company name',add:'Job added',pdf:'Job added from PDF'},ext:'🏢 External company',extName:'Company name',sort:'Sort:',sPrio:'Priority',sDate:'Deadline',sNum:'Number #',fav:'⭐ Favourites',mine:'👤 Assigned to me',all:'📋 All',done:'✅ Done',none:'No jobs match these filters.',
+en:{lDesc:'Job description',print:'Print',prPick:'Print language',prWait:'Preparing printout…',prPop:'Print window blocked – allow pop-ups.',addW:'＋ Add worker',delW:'− Remove worker from list',addWQ:'Name of the new worker:',delWQ:'Name of the worker to remove from the list:',trN:'translation',ign:'🚫 Ignored',ignBtn:'🚫 Ignore (hide from list)',unIgn:'↩ Restore to list',sub:'%a active · %t total',search:'Search (number, description, area, person…)',active:'🔥 Active',hist:'Change history',histAll:'Change history',histNone:'No changes.',ev:{ignOn:'Moved to ignored',ignOff:'Restored from ignored',prio:'Priority',status:'Status',whoAdd:'Assigned',whoDel:'Unassigned',favOn:'Added to favourites',favOff:'Removed from favourites',need:'What is needed',note:'Comment',ext:'Company name',add:'Job added',pdf:'Job added from PDF'},ext:'🏢 External company',extName:'Company name',sort:'Sort:',sPrio:'Priority',sDate:'Deadline',sNum:'Number #',fav:'⭐ Favourites',mine:'👤 Assigned to me',all:'📋 All',done:'✅ Done',none:'No jobs match these filters.',
  pr:{high:'🔴 High',med:'🟠 Medium',low:'🟢 Low',no:'none'},st:{todo:'To do',doing:'In progress',wait:'Waiting (material/person)',done:'✅ Done'},
  lPr:'Priority',lSt:'Status',lWho:'Assigned workers',lNeed:'🧰 What is needed to do it',phNeed:'materials, tools, people, permission, time…',lNote:'💬 Comment',
  rep:'Reported by',term:'Deadline',egSt:'EG status',resp:'responsible',own:'own job',openEg:'Open in EG ↗',del:'Delete',delQ:'Delete this job permanently?',due:'by',
  nHead:'New job',nT:'Title',nO:'Area / place',nD:'Description',cancel:'Cancel',add:'Add',needT:'Enter a title',orig:'Original',tr:'automatic translation',delIn:'Disappears in %n d (done)',
  pdfBtn:'Import from PDF report',pdfRead:'Reading PDF…',pdfOk:'Job added from PDF (WO %n).',pdfDup:'Job WO %n is already in Planner.',pdfFail:'Could not read the PDF.',photos:'Photos',err:'Error'},
-no:{ign:'🚫 Ignorert',ignBtn:'🚫 Ignorer (skjul fra listen)',unIgn:'↩ Gjenopprett til listen',sub:'%a aktive · %t totalt',search:'Søk (nummer, beskrivelse, område, person…)',active:'🔥 Aktive',hist:'Endringshistorikk',histAll:'Endringshistorikk',histNone:'Ingen endringer.',ev:{ignOn:'Flyttet til ignorerte',ignOff:'Gjenopprettet fra ignorerte',prio:'Prioritet',status:'Status',whoAdd:'Tildelt',whoDel:'Fjernet fra jobben',favOn:'Lagt til i favoritter',favOff:'Fjernet fra favoritter',need:'Hva trengs',note:'Kommentar',ext:'Bedriftsnavn',add:'Jobb lagt til',pdf:'Jobb lagt til fra PDF'},ext:'🏢 Ekstern bedrift',extName:'Navn på bedrift',sort:'Sorter:',sPrio:'Prioritet',sDate:'Frist',sNum:'Nummer #',fav:'⭐ Favoritter',mine:'👤 Tildelt meg',all:'📋 Alle',done:'✅ Ferdig',none:'Ingen jobber for disse filtrene.',
+no:{lDesc:'Beskrivelse',print:'Skriv ut',prPick:'Språk for utskrift',prWait:'Forbereder utskrift…',prPop:'Utskriftsvindu blokkert – tillat popup-vinduer.',addW:'＋ Legg til ansatt',delW:'− Fjern ansatt fra listen',addWQ:'Navn på ny ansatt:',delWQ:'Navn på ansatt som skal fjernes fra listen:',trN:'oversettelse',ign:'🚫 Ignorert',ignBtn:'🚫 Ignorer (skjul fra listen)',unIgn:'↩ Gjenopprett til listen',sub:'%a aktive · %t totalt',search:'Søk (nummer, beskrivelse, område, person…)',active:'🔥 Aktive',hist:'Endringshistorikk',histAll:'Endringshistorikk',histNone:'Ingen endringer.',ev:{ignOn:'Flyttet til ignorerte',ignOff:'Gjenopprettet fra ignorerte',prio:'Prioritet',status:'Status',whoAdd:'Tildelt',whoDel:'Fjernet fra jobben',favOn:'Lagt til i favoritter',favOff:'Fjernet fra favoritter',need:'Hva trengs',note:'Kommentar',ext:'Bedriftsnavn',add:'Jobb lagt til',pdf:'Jobb lagt til fra PDF'},ext:'🏢 Ekstern bedrift',extName:'Navn på bedrift',sort:'Sorter:',sPrio:'Prioritet',sDate:'Frist',sNum:'Nummer #',fav:'⭐ Favoritter',mine:'👤 Tildelt meg',all:'📋 Alle',done:'✅ Ferdig',none:'Ingen jobber for disse filtrene.',
  pr:{high:'🔴 Høy',med:'🟠 Middels',low:'🟢 Lav',no:'ingen'},st:{todo:'Å gjøre',doing:'Pågår',wait:'Venter (materiell/person)',done:'✅ Ferdig'},
  lPr:'Prioritet',lSt:'Status',lWho:'Tildelte arbeidere',lNeed:'🧰 Hva trengs for å utføre',phNeed:'materiell, verktøy, folk, tillatelse, tid…',lNote:'💬 Kommentar',
  rep:'Meldt av',term:'Frist',egSt:'EG-status',resp:'ansvarlig',own:'egen jobb',openEg:'Åpne i EG ↗',del:'Slett',delQ:'Slette denne jobben for godt?',due:'innen',
@@ -98,7 +98,9 @@ const WF={Utworzone:{pl:'Utworzone',en:'Created',no:'Opprettet'},Zaplanowane:{pl
 let lang=(()=>{try{const l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('vf-language')||'pl';return I[l]?l:(l==='nb'?'no':'pl')}catch(e){return 'pl'}})();
 const t=()=>I[lang],ucf=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const PRW={high:0,med:1,low:2,'':3};
-let jobs=[],workers=['Daniel','Adam','Kenneth','Kevin','Tobias'],f='active',open=new Set();
+let jobs=[],workers=['Daniel','Adam','Kenneth','Kevin','Tobias'],f='active',open=new Set(),wcfg={add:[],del:[]},profW=[];
+function rebuildW(){workers=[...new Set(['Daniel','Adam','Kenneth','Kevin','Tobias',...profW,...(wcfg.add||[])])].filter(w=>w!=='Karen'&&!(wcfg.del||[]).includes(w))}
+async function saveW(){const {error}=await db.from('planner_jobs').upsert({nr:'__workers',eg:{},my:wcfg,manual:false,updated_at:new Date().toISOString()},{onConflict:'nr'});if(error)toast(t().err+': '+error.message)}
 const toast=m=>{const x=$('toast');x.textContent=m;x.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>x.style.display='none',2600)};
 const my=j=>j.my||(j.my={});const wl=w=>w==='__ext'?t().ext:w;let byName='Daniel';
 function logc(j,ty,a,b){const m=my(j);(m.log=m.log||[]).push({t:new Date().toISOString(),by:byName,ty,a:a==null?'':String(a),b:b==null?'':String(b)});if(m.log.length>80)m.log=m.log.slice(-80)}
@@ -121,6 +123,11 @@ function txt(j,field){const orig=field==='t'?j.eg.title:j.eg.desc;if(!orig)retur
 function chunks(s){const parts=s.split(/(?<=[.!?\n])\s+/),out=[];let cur='';for(const p of parts){if((cur+' '+p).length>420&&cur){out.push(cur);cur=p}else cur=cur?cur+' '+p:p}if(cur)out.push(cur);return out.flatMap(c=>{const r=[];for(let i=0;i<c.length;i+=420)r.push(c.slice(i,i+420));return r})}
 async function mt(q,src,tgt){for(const tc of (tgt==='no'?['no','nb']:[tgt])){const sc=src==='no'?(tc==='nb'?'nb':'no'):src;const r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(q)+'&langpair='+sc+'|'+tc);const j=await r.json();const x=j&&j.responseData&&j.responseData.translatedText;if(x&&!/MYMEMORY WARNING|INVALID/i.test(x)&&String(j.responseStatus)==='200')return x}throw new Error('mt')}
 async function translateText(s,src,tgt){const caps=s===s.toUpperCase()&&/[A-ZÆØÅĄĆĘŁŃÓŚŹŻ]/.test(s),base=caps?s.toLowerCase():s,out=[];for(const c of chunks(base))out.push(await mt(c,src,tgt));let r=out.join(' ');if(caps)r=r.charAt(0).toUpperCase()+r.slice(1);return r}
+const noteBusy=new Set();
+function trNote(j,k){const m=my(j),src=(m[k]||'').trim();if(!src)return '';const S=detect(src)||'pl';if(S===lang)return '';const c=(m.tr&&m.tr[lang]&&m.tr[lang][k]);
+ if(c&&c.s===src)return `<div class="orig">🌐 ${esc(c.t)} <i>(${t().trN})</i></div>`;
+ const key=j.nr+'|'+k+'|'+lang;if(!noteBusy.has(key)){noteBusy.add(key);const L=lang;translateText(src,S,L).then(async r=>{m.tr=m.tr||{};(m.tr[L]=m.tr[L]||{})[k]={s:src,t:r};await save(j);render()}).catch(e=>console.warn('trn',e)).finally(()=>noteBusy.delete(key))}
+ return ''}
 async function queueTr(j){const L=lang,key=j.nr+'|'+L;if(trBusy.has(key))return;trBusy.add(key);
  try{const S=srcLang(j),cap=ucf(L);const ti=await translateText(j.eg.title,S,L);const de=j.eg.desc?await translateText(j.eg.desc,S,L):'';j.eg['title'+cap]=ti;if(de)j.eg['desc'+cap]=de;await save(j);render()}catch(e){console.warn('tr',e)}finally{trBusy.delete(key)}}
 /* ---- lista ---- */
@@ -147,11 +154,12 @@ function card(j){const T=t(),m=my(j),s=m.status||'todo',p=m.prio||'',op=open.has
   <label>${T.lPr}</label><div class="seg pr" data-k="prio">${['high','med','low'].map(k=>`<button data-v="${k}" class="${p===k?'on':''}">${T.pr[k]}</button>`).join('')}<button data-v="" class="${!p?'on':''}">${T.pr.no}</button></div>
   <label>${T.lSt}</label><div class="seg" data-k="status">${Object.keys(T.st).map(k=>`<button data-v="${k}" class="${s===k?'on':''}">${T.st[k]}</button>`).join('')}</div>
   <label>${T.lWho}</label><div class="seg" data-k="who">${[...workers,'__ext'].map(w=>`<button data-v="${esc(w)}" class="${who.includes(w)?'on':''}">${esc(wl(w))}</button>`).join('')}</div>
+  <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-addw style="font-size:13px;padding:8px 12px">${T.addW}</button><button class="btn" data-delw style="font-size:13px;padding:8px 12px">${T.delW}</button></div>
   ${who.includes('__ext')?`<input data-t="extName" maxlength="80" placeholder="${esc(T.extName)}" value="${esc(m.extName||'')}" style="margin-top:8px">`:''}
-  <label>${T.lNeed}</label><textarea data-t="need" placeholder="${esc(T.phNeed)}">${esc(m.need||'')}</textarea>
-  <label>${T.lNote}</label><textarea data-t="note">${esc(m.note||'')}</textarea>
+  <label>${T.lNeed}</label><textarea data-t="need" placeholder="${esc(T.phNeed)}">${esc(m.need||'')}</textarea>${trNote(j,'need')}
+  <label>${T.lNote}</label><textarea data-t="note">${esc(m.note||'')}</textarea>${trNote(j,'note')}
   ${(m.log&&m.log.length)?`<details style="margin-top:12px"><summary class="muted" style="cursor:pointer">🕘 ${T.hist} (${m.log.length})</summary><div style="font-size:13px;line-height:1.7;margin-top:6px">${[...m.log].reverse().map(l=>`<div><span class="muted">${fdt(l.t)} · ${esc(l.by)}</span> — ${esc(evText(l))}</div>`).join('')}</div></details>`:''}
-  <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-ign>${m.ign?T.unIgn:T.ignBtn}</button><button class="btn red" data-del>🗑 ${T.del}</button></div></div>`}
+  <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-print>🖨 ${T.print}</button><button class="btn" data-ign>${m.ign?T.unIgn:T.ignBtn}</button><button class="btn red" data-del>🗑 ${T.del}</button></div></div>`}
  return h+'</div>'}
 function applyText(){const T=t();paintSort();document.documentElement.lang=lang==='no'?'nb':lang;$('q').placeholder=T.search;document.querySelectorAll('#chips .chip').forEach(b=>b.textContent=T[b.dataset.f]);$('pdfTxt').textContent=T.pdfBtn;
  $('nHead').textContent=T.nHead;$('nLt').textContent=T.nT;$('nLo').textContent=T.nO;$('nLd').textContent=T.nD;$('nCancel').textContent=T.cancel;$('nSave').textContent=T.add}
@@ -164,6 +172,9 @@ $('list').addEventListener('click',async e=>{
  const ph=e.target.closest('[data-ph]');if(ph){openViewer(ph.src);return}
  const c=e.target.closest('.card');if(!c)return;const j=jobs.find(x=>x.nr===c.dataset.nr);if(!j)return;
  if(e.target.closest('[data-star]')){my(j).fav=!my(j).fav;logc(j,my(j).fav?'favOn':'favOff');save(j);render();return}
+ if(e.target.closest('[data-addw]')){const n=(prompt(t().addWQ)||'').trim().slice(0,30);if(n){wcfg.add=[...new Set([...(wcfg.add||[]),n])];wcfg.del=(wcfg.del||[]).filter(x=>x!==n);await saveW();rebuildW();render()}return}
+ if(e.target.closest('[data-delw]')){const n=(prompt(t().delWQ+'\n'+workers.join(', '))||'').trim();if(n&&workers.includes(n)){wcfg.del=[...new Set([...(wcfg.del||[]),n])];wcfg.add=(wcfg.add||[]).filter(x=>x!==n);await saveW();rebuildW();render()}return}
+ if(e.target.closest('[data-print]')){pickPrint(j);return}
  if(e.target.closest('[data-ign]')){my(j).ign=!my(j).ign;logc(j,my(j).ign?'ignOn':'ignOff');save(j);render();return}
  if(e.target.closest('[data-del]')){if(!confirm(t().delQ))return;if(await removeJob(j))render();return}
  const seg=e.target.closest('.seg button');
@@ -172,6 +183,30 @@ $('list').addEventListener('click',async e=>{
 $('list').addEventListener('change',e=>{const x=e.target.closest('textarea[data-t],input[data-t]');if(!x)return;const c=x.closest('.card'),j=jobs.find(q=>q.nr===c.dataset.nr);if(!j)return;{const k=x.dataset.t,nv=x.value.trim();if((my(j)[k]||'')!==nv)logc(j,k,'',nv);my(j)[k]=nv}save(j);const top=window.scrollY;render();window.scrollTo(0,top)});
 /* ---- nowa praca ---- */
 $('addBtn').onclick=()=>{$('nTitle').value=$('nObj').value=$('nDesc').value='';$('addModal').classList.add('open');setTimeout(()=>$('nTitle').focus(),50)};
+function pickPrint(j){let m=document.getElementById('prModal');if(m)m.remove();m=document.createElement('div');m.id='prModal';m.className='modal open';
+ m.innerHTML=`<div class="sheet"><h2 style="margin:0 0 12px">🖨 ${esc(t().prPick)}</h2><div style="display:flex;flex-direction:column;gap:8px"><button class="btn" data-pl="pl">🇵🇱 Polski</button><button class="btn" data-pl="en">🇬🇧 English</button><button class="btn" data-pl="no">🇳🇴 Norsk</button><button class="btn" data-pl="x">✕</button></div></div>`;
+ m.onclick=ev=>{const b=ev.target.closest('[data-pl]');if(ev.target===m||(b&&b.dataset.pl==='x')){m.remove();return}if(b){const L=b.dataset.pl;m.remove();printJob(j,L)}};document.body.appendChild(m)}
+async function printJob(j,L){const w=window.open('','_blank');if(!w){toast(t().prPop);return}
+ const T=I[L],cap=ucf(L),S=srcLang(j),m=my(j);w.document.write('<p style="font:18px sans-serif;padding:20px">'+esc(T.prWait)+'</p>');
+ const tr=async(x,src)=>{if(!x)return '';if(src===L)return x;try{return await translateText(x,src,L)}catch(e){return x}};
+ let ti=j.eg.title,de=j.eg.desc||'';if(S!==L){if(j.eg['title'+cap]===undefined){ti=await tr(j.eg.title,S);de=await tr(j.eg.desc,S);j.eg['title'+cap]=ti;if(de)j.eg['desc'+cap]=de;save(j)}else{ti=j.eg['title'+cap];de=j.eg['desc'+cap]||de}}
+ const need=await tr(m.need||'',detect(m.need||'')||'pl'),note=await tr(m.note||'',detect(m.note||'')||'pl');
+ const who=(m.who||[]).map(x=>x==='__ext'?T.ext+(m.extName?': '+m.extName:''):x).join(', '),pics=j.eg.pics||0,p=m.prio;
+ const row=(a,b)=>b?`<tr><td class="k">${esc(a)}</td><td>${esc(b)}</td></tr>`:'';
+ const html=`<!doctype html><html lang="${L==='no'?'nb':L}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>#${esc(j.nr)} ${esc(ti)}</title><style>
+ body{font:15px/1.5 Arial,Helvetica,sans-serif;color:#000;margin:0;padding:18px;background:#fff}h1{font-size:24px;margin:0 0 4px}.nr{color:#444;font-size:14px;margin-bottom:12px}
+ table{border-collapse:collapse;width:100%;margin:10px 0}td{border:1px solid #999;padding:6px 8px;vertical-align:top}td.k{width:34%;font-weight:700;background:#eee}
+ h2{font-size:16px;margin:16px 0 4px;border-bottom:2px solid #000}.box{border:1px solid #999;padding:8px;min-height:30px;white-space:pre-wrap}
+ .ph{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ph img{width:100%;max-height:330px;object-fit:contain;border:1px solid #bbb;break-inside:avoid}
+ .bar{position:sticky;top:0;background:#222;padding:8px;margin:-18px -18px 14px}.bar button{font-size:16px;padding:8px 18px}@media print{.bar{display:none}body{padding:0}}
+ </style></head><body><div class="bar"><button onclick="print()">🖨 ${esc(T.print)}</button></div>
+ <h1>${esc(ti)}</h1><div class="nr">WO #${esc(j.nr)}</div>
+ <table>${row(T.lPr,p?T.pr[p]:'')}${row(T.term,(j.eg.from||j.eg.to)?dm(j.eg.from)+' – '+dm(j.eg.to):'')}${row('📍',objOf(j))}${row(T.rep,j.eg.createdBy)}${row(T.lWho,who)}</table>
+ ${de?`<h2>${esc(T.lDesc||'Opis / Description')}</h2><div class="box">${esc(de)}</div>`:''}
+ ${need?`<h2>${esc(T.lNeed)}</h2><div class="box">${esc(need)}</div>`:''}${note?`<h2>${esc(T.lNote)}</h2><div class="box">${esc(note)}</div>`:''}
+ ${pics?`<h2>${esc(T.photos)}</h2><div class="ph">${Array.from({length:pics},(_,i)=>`<img src="${photoUrl(j,i+1)}">`).join('')}</div>`:''}</body></html>`;
+ w.document.open();w.document.write(html);w.document.close();
+ await Promise.all([...w.document.images].map(im=>im.complete?1:new Promise(r=>{im.onload=im.onerror=r;setTimeout(r,8000)})));setTimeout(()=>{try{w.focus();w.print()}catch(e){}},300)}
 $('histBtn').onclick=()=>{const T=t(),all=[];for(const j of jobs)for(const l of (my(j).log||[]))all.push({j,l});all.sort((a,b)=>b.l.t.localeCompare(a.l.t));
  $('histTitle').textContent='🕘 '+T.histAll;$('histList').innerHTML=all.length?all.slice(0,150).map(({j,l})=>`<div data-hj="${esc(j.nr)}" style="padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer"><span class="muted">${fdt(l.t)} · ${esc(l.by)}</span><br><b>#${esc(j.nr)} ${esc(txt(j,'t'))}</b><br>${esc(evText(l))}</div>`).join(''):`<p class="muted">${T.histNone}</p>`;$('histModal').classList.add('open')};
 $('histClose').onclick=()=>$('histModal').classList.remove('open');$('histModal').addEventListener('click',e=>{if(e.target===$('histModal'))$('histModal').classList.remove('open');const h=e.target.closest('[data-hj]');if(h){open.add(h.dataset.hj);f='all';document.querySelectorAll('#chips .chip').forEach(x=>x.classList.toggle('on',x.dataset.f==='all'));$('q').value=h.dataset.hj;$('histModal').classList.remove('open');render()}});
@@ -238,9 +273,10 @@ if(parent!==window)try{parent.postMessage({type:'vf-language-request'},'*')}catc
 (async()=>{applyText();
  const {data:{session}}=await db.auth.getSession();if(!session||session.user.id!==OWNER)return location.href=new URL('../',location.href).href;
  try{const {data:me}=await db.from('profiles').select('full_name').eq('id',session.user.id).maybeSingle();if(me&&me.full_name)byName=String(me.full_name).split(' ')[0]}catch(e){}
- try{const {data}=await db.from('profiles').select('full_name');const n=(data||[]).map(p=>String(p.full_name||'').split(' ')[0]).filter(Boolean);workers=[...new Set([...workers,...n])].filter(w=>w!=='Karen')}catch(e){}
+ try{const {data}=await db.from('profiles').select('full_name');const n=(data||[]).map(p=>String(p.full_name||'').split(' ')[0]).filter(Boolean);profW=n}catch(e){}
  const {data,error}=await db.from('planner_jobs').select('*');if(error){$('list').innerHTML='<p class="muted">'+esc(error.message)+'</p>';return}
- jobs=(data||[]).map(r=>({nr:r.nr,eg:r.eg||{},my:r.my||{},manual:!!r.manual}));
+ const wr=(data||[]).find(r=>r.nr==='__workers');if(wr)wcfg=Object.assign({add:[],del:[]},wr.my||{});rebuildW();
+ jobs=(data||[]).filter(r=>!String(r.nr).startsWith('__')).map(r=>({nr:r.nr,eg:r.eg||{},my:r.my||{},manual:!!r.manual}));
  for(const j of [...jobs]){const m=my(j);if(m.status==='done'&&!m.ign){if(!m.doneAt){m.doneAt=new Date().toISOString();save(j)}else if(Date.now()-new Date(m.doneAt).getTime()>KEEP*864e5)await removeJob(j)}}
  render()})();
 </script>
