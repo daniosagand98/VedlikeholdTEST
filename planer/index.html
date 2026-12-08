@@ -62,7 +62,7 @@ label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
 <div class="chips" id="sorts" style="margin:0 0 8px"><span class="muted" id="sortLbl" style="align-self:center;font-size:13px;margin-right:2px"></span><button class="chip on" data-s="prio"></button><button class="chip" data-s="date"></button><button class="chip" data-s="num"></button></div>
 <div id="note" class="muted" style="font-size:13px;margin:0 2px 8px"></div>
 <div id="list"></div>
-<footer class="appFooter">Planer v1.2.1<br>Created and designed by: <a href="https://dwsystem.eu" target="_blank" rel="noopener">DWSystem</a></footer>
+<footer class="appFooter">Planer v1.2.2<br>Created and designed by: <a href="https://dwsystem.eu" target="_blank" rel="noopener">DWSystem</a></footer>
 </main>
 <div class="modal" id="addModal"><div class="sheet"><h2 id="nHead" style="margin:0 0 6px"></h2><label id="nLt"></label><input id="nTitle" maxlength="140"><label id="nLo"></label><input id="nObj" maxlength="80" placeholder="VF.50 Pakkeri"><label id="nLd"></label><textarea id="nDesc"></textarea><div style="display:flex;gap:8px;margin-top:14px"><button class="btn" id="nCancel" style="flex:1"></button><button class="btn primary" id="nSave" style="flex:1"></button></div></div></div>
 <div id="viewer"><button type="button" aria-label="x">✕</button><img alt=""></div>
@@ -214,6 +214,7 @@ const dist=()=>{const a=[...pts.values()];return Math.hypot(a[0].x-a[1].x,a[0].y
 o.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;o.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;if(pts.size===2){d0=dist();sc0=sc}else{sx=e.clientX;sy=e.clientY;tx0=tx;ty0=ty}});
 o.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===2){sc=Math.min(6,Math.max(1,sc0*dist()/d0));moved=true;if(sc===1)tx=ty=0;ap()}else if(sc>1){const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;tx=tx0+dx;ty=ty0+dy;ap()}else if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>8)moved=true});
 const up=e=>{if(!pts.has(e.pointerId))return;const one=pts.size===1;pts.delete(e.pointerId);if(pts.size===1){const r=[...pts.values()][0];sx=r.x;sy=r.y;tx0=tx;ty0=ty}if(one&&!moved){const n=Date.now();if(n-lastTap<320){sc>1?rs():(sc=2.5,ap());lastTap=0}else{lastTap=n;setTimeout(()=>{if(lastTap===n&&sc===1&&o.classList.contains('open')){lastTap=0;cl()}},330)}}};
+o.addEventListener('wheel',e=>{e.preventDefault();sc=Math.min(6,Math.max(1,sc*Math.exp(-e.deltaY*0.0015)));if(sc===1){tx=ty=0};ap()},{passive:false});
 o.addEventListener('pointerup',up);o.addEventListener('pointercancel',up);['gesturestart','gesturechange','gestureend'].forEach(g=>o.addEventListener(g,e=>e.preventDefault()))}
 $('homeBtn').onclick=()=>{try{if(parent!==window){parent.postMessage({type:'vf-open-lobby'},'*');return}}catch(e){}location.href=new URL('../',location.href).href};
 window.addEventListener('message',e=>{if(e.data?.type==='vf-language'&&I[e.data.language]){lang=e.data.language;try{localStorage.setItem('vf-language',lang)}catch(x){}applyText();render()}});
