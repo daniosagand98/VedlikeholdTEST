@@ -63,7 +63,7 @@ label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
 <div class="chips" id="sorts" style="margin:0 0 8px"><span class="muted" id="sortLbl" style="align-self:center;font-size:13px;margin-right:2px"></span><button class="chip on" data-s="prio"></button><button class="chip" data-s="date"></button><button class="chip" data-s="num"></button></div>
 <div id="note" class="muted" style="font-size:13px;margin:0 2px 8px"></div>
 <div id="list"></div>
-<footer class="appFooter">Planer v1.5.1<br>Created and designed by: <a href="https://dwsystem.eu" target="_blank" rel="noopener">DWSystem</a></footer>
+<footer class="appFooter">Planer v1.5.2<br>Created and designed by: <a href="https://dwsystem.eu" target="_blank" rel="noopener">DWSystem</a></footer>
 </main>
 <div class="modal" id="addModal"><div class="sheet"><h2 id="nHead" style="margin:0 0 6px"></h2><label class="btn" id="pdfLbl" style="display:block;text-align:center;margin:8px 0 4px;cursor:pointer;padding:12px">📄 <span id="pdfTxt"></span><input id="pdfIn" type="file" accept="application/pdf,.pdf" class="hidden"></label><label id="nLt"></label><input id="nTitle" maxlength="140"><label id="nLo"></label><input id="nObj" maxlength="80" placeholder="VF.50 Pakkeri"><label id="nLd"></label><textarea id="nDesc"></textarea><div style="display:flex;gap:8px;margin-top:14px"><button class="btn" id="nCancel" style="flex:1"></button><button class="btn primary" id="nSave" style="flex:1"></button></div></div></div>
 <div class="modal" id="histModal"><div class="sheet"><div style="display:flex;justify-content:space-between;align-items:center"><h2 id="histTitle" style="margin:0"></h2><button class="btn" id="histClose">✕</button></div><div id="histList" style="margin-top:10px;font-size:13px;line-height:1.6"></div></div></div>
@@ -154,7 +154,6 @@ function card(j){const T=t(),m=my(j),s=m.status||'todo',p=m.prio||'',op=open.has
   <label>${T.lPr}</label><div class="seg pr" data-k="prio">${['high','med','low'].map(k=>`<button data-v="${k}" class="${p===k?'on':''}">${T.pr[k]}</button>`).join('')}<button data-v="" class="${!p?'on':''}">${T.pr.no}</button></div>
   <label>${T.lSt}</label><div class="seg" data-k="status">${Object.keys(T.st).map(k=>`<button data-v="${k}" class="${s===k?'on':''}">${T.st[k]}</button>`).join('')}</div>
   <label>${T.lWho}</label><div class="seg" data-k="who">${[...workers,'__ext'].map(w=>`<button data-v="${esc(w)}" class="${who.includes(w)?'on':''}">${esc(wl(w))}</button>`).join('')}</div>
-  <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-addw style="font-size:13px;padding:8px 12px">${T.addW}</button><button class="btn" data-delw style="font-size:13px;padding:8px 12px">${T.delW}</button></div>
   ${who.includes('__ext')?`<input data-t="extName" maxlength="80" placeholder="${esc(T.extName)}" value="${esc(m.extName||'')}" style="margin-top:8px">`:''}
   <label>${T.lNeed}</label><textarea data-t="need" placeholder="${esc(T.phNeed)}">${esc(m.need||'')}</textarea>${trNote(j,'need')}
   <label>${T.lNote}</label><textarea data-t="note">${esc(m.note||'')}</textarea>${trNote(j,'note')}
@@ -172,8 +171,6 @@ $('list').addEventListener('click',async e=>{
  const ph=e.target.closest('[data-ph]');if(ph){openViewer(ph.src);return}
  const c=e.target.closest('.card');if(!c)return;const j=jobs.find(x=>x.nr===c.dataset.nr);if(!j)return;
  if(e.target.closest('[data-star]')){my(j).fav=!my(j).fav;logc(j,my(j).fav?'favOn':'favOff');save(j);render();return}
- if(e.target.closest('[data-addw]')){const n=(prompt(t().addWQ)||'').trim().slice(0,30);if(n){wcfg.add=[...new Set([...(wcfg.add||[]),n])];wcfg.del=(wcfg.del||[]).filter(x=>x!==n);await saveW();rebuildW();render()}return}
- if(e.target.closest('[data-delw]')){const n=(prompt(t().delWQ+'\n'+workers.join(', '))||'').trim();if(n&&workers.includes(n)){wcfg.del=[...new Set([...(wcfg.del||[]),n])];wcfg.add=(wcfg.add||[]).filter(x=>x!==n);await saveW();rebuildW();render()}return}
  if(e.target.closest('[data-print]')){pickPrint(j);return}
  if(e.target.closest('[data-ign]')){my(j).ign=!my(j).ign;logc(j,my(j).ign?'ignOn':'ignOff');save(j);render();return}
  if(e.target.closest('[data-del]')){if(!confirm(t().delQ))return;if(await removeJob(j))render();return}
