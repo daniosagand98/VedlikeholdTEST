@@ -62,7 +62,7 @@ label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
 <div class="chips" id="sorts" style="margin:0 0 8px"><span class="muted" id="sortLbl" style="align-self:center;font-size:13px;margin-right:2px"></span><button class="chip on" data-s="prio"></button><button class="chip" data-s="date"></button><button class="chip" data-s="num"></button></div>
 <div id="note" class="muted" style="font-size:13px;margin:0 2px 8px"></div>
 <div id="list"></div>
-<footer class="appFooter">Planer v1.2.0<br>Created and designed by: <a href="https://dwsystem.eu" target="_blank" rel="noopener">DWSystem</a></footer>
+<footer class="appFooter">Planer v1.2.1<br>Created and designed by: <a href="https://dwsystem.eu" target="_blank" rel="noopener">DWSystem</a></footer>
 </main>
 <div class="modal" id="addModal"><div class="sheet"><h2 id="nHead" style="margin:0 0 6px"></h2><label id="nLt"></label><input id="nTitle" maxlength="140"><label id="nLo"></label><input id="nObj" maxlength="80" placeholder="VF.50 Pakkeri"><label id="nLd"></label><textarea id="nDesc"></textarea><div style="display:flex;gap:8px;margin-top:14px"><button class="btn" id="nCancel" style="flex:1"></button><button class="btn primary" id="nSave" style="flex:1"></button></div></div></div>
 <div id="viewer"><button type="button" aria-label="x">✕</button><img alt=""></div>
@@ -74,19 +74,19 @@ const OWNER='16694995-03ae-48dc-b1cb-050b32b1a915',EG='https://alsakerfjordbruk.
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
 const I={
-pl:{sub:'%a aktywnych · %t razem',search:'Szukaj (numer, opis, obiekt, osoba…)',active:'Aktywne',sort:'Sortuj:',sPrio:'Priorytet',sDate:'Data',sNum:'Numer #',fav:'⭐ Ulubione',mine:'👤 Przydzielone mi',all:'Wszystkie',done:'Zrobione',none:'Brak prac dla tych filtrów.',
+pl:{sub:'%a aktywnych · %t razem',search:'Szukaj (numer, opis, obiekt, osoba…)',active:'Aktywne',sort:'Sortuj:',sPrio:'Priorytet',sDate:'Termin',sNum:'Numer #',fav:'⭐ Ulubione',mine:'👤 Przydzielone mi',all:'Wszystkie',done:'Zrobione',none:'Brak prac dla tych filtrów.',
  pr:{high:'🔴 Wysoki',med:'🟠 Średni',low:'🟢 Niski',no:'brak'},st:{todo:'Do zrobienia',doing:'W trakcie',wait:'Czeka (materiał/osoba)',done:'Zrobione'},
  lPr:'Priorytet',lSt:'Status',lWho:'Przydzieleni pracownicy',lNeed:'🧰 Czego potrzeba do wykonania',phNeed:'materiały, narzędzia, osoby, zgoda, czas…',lNote:'💬 Komentarz',
  rep:'Zgłosił',term:'Termin',egSt:'Status EG',resp:'odpowiedzialny',own:'własna praca',openEg:'Otwórz w EG ↗',del:'Usuń',delQ:'Usunąć tę pracę?',due:'do',
  nHead:'Nowa praca',nT:'Tytuł',nO:'Obiekt / miejsce',nD:'Opis',cancel:'Anuluj',add:'Dodaj',needT:'Podaj tytuł',orig:'Oryginał',tr:'tłumaczenie automatyczne',delIn:'Zniknie za %n dn. (zrobione)',
  pdfRead:'Czytam PDF…',pdfOk:'Dodano pracę z PDF (WO %n).',pdfDup:'Praca WO %n już jest w Planerze.',pdfFail:'Nie udało się odczytać PDF.',photos:'Zdjęcia',err:'Błąd'},
-en:{sub:'%a active · %t total',search:'Search (number, description, area, person…)',active:'Active',sort:'Sort:',sPrio:'Priority',sDate:'Date',sNum:'Number #',fav:'⭐ Favourites',mine:'👤 Assigned to me',all:'All',done:'Done',none:'No jobs match these filters.',
+en:{sub:'%a active · %t total',search:'Search (number, description, area, person…)',active:'Active',sort:'Sort:',sPrio:'Priority',sDate:'Deadline',sNum:'Number #',fav:'⭐ Favourites',mine:'👤 Assigned to me',all:'All',done:'Done',none:'No jobs match these filters.',
  pr:{high:'🔴 High',med:'🟠 Medium',low:'🟢 Low',no:'none'},st:{todo:'To do',doing:'In progress',wait:'Waiting (material/person)',done:'Done'},
  lPr:'Priority',lSt:'Status',lWho:'Assigned workers',lNeed:'🧰 What is needed to do it',phNeed:'materials, tools, people, permission, time…',lNote:'💬 Comment',
  rep:'Reported by',term:'Deadline',egSt:'EG status',resp:'responsible',own:'own job',openEg:'Open in EG ↗',del:'Delete',delQ:'Delete this job?',due:'by',
  nHead:'New job',nT:'Title',nO:'Area / place',nD:'Description',cancel:'Cancel',add:'Add',needT:'Enter a title',orig:'Original',tr:'automatic translation',delIn:'Disappears in %n d (done)',
  pdfRead:'Reading PDF…',pdfOk:'Job added from PDF (WO %n).',pdfDup:'Job WO %n is already in Planner.',pdfFail:'Could not read the PDF.',photos:'Photos',err:'Error'},
-no:{sub:'%a aktive · %t totalt',search:'Søk (nummer, beskrivelse, område, person…)',active:'Aktive',sort:'Sorter:',sPrio:'Prioritet',sDate:'Dato',sNum:'Nummer #',fav:'⭐ Favoritter',mine:'👤 Tildelt meg',all:'Alle',done:'Ferdig',none:'Ingen jobber for disse filtrene.',
+no:{sub:'%a aktive · %t totalt',search:'Søk (nummer, beskrivelse, område, person…)',active:'Aktive',sort:'Sorter:',sPrio:'Prioritet',sDate:'Frist',sNum:'Nummer #',fav:'⭐ Favoritter',mine:'👤 Tildelt meg',all:'Alle',done:'Ferdig',none:'Ingen jobber for disse filtrene.',
  pr:{high:'🔴 Høy',med:'🟠 Middels',low:'🟢 Lav',no:'ingen'},st:{todo:'Å gjøre',doing:'Pågår',wait:'Venter (materiell/person)',done:'Ferdig'},
  lPr:'Prioritet',lSt:'Status',lWho:'Tildelte arbeidere',lNeed:'🧰 Hva trengs for å utføre',phNeed:'materiell, verktøy, folk, tillatelse, tid…',lNote:'💬 Kommentar',
  rep:'Meldt av',term:'Frist',egSt:'EG-status',resp:'ansvarlig',own:'egen jobb',openEg:'Åpne i EG ↗',del:'Slett',delQ:'Slette denne jobben?',due:'innen',
@@ -125,7 +125,7 @@ let sortKey=(()=>{try{return localStorage.getItem('planer-sort')||'prio'}catch(e
 const numOf=j=>Number(String(j.nr).replace(/\D/g,''))||0;
 const cmp=(a,b)=>{const A=my(a),B=my(b);let r;
  if(sortKey==='num')r=numOf(b)-numOf(a);
- else if(sortKey==='date')r=(b.eg.created||'').localeCompare(a.eg.created||'')||numOf(b)-numOf(a);
+ else if(sortKey==='date')r=dueOf(a).localeCompare(dueOf(b))||numOf(b)-numOf(a);
  else r=PRW[A.prio||'']-PRW[B.prio||'']||(B.fav?1:0)-(A.fav?1:0)||dueOf(a).localeCompare(dueOf(b));
  return r*sortDir};
 function paintSort(){const T=t();$('sortLbl').textContent=T.sort;document.querySelectorAll('#sorts [data-s]').forEach(b=>{const k=b.dataset.s,on=k===sortKey,lab={prio:T.sPrio,date:T.sDate,num:T.sNum}[k];b.classList.toggle('on',on);b.textContent=lab+(on?(sortDir===1?' ↓':' ↑'):'')})}
