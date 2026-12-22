@@ -64,7 +64,7 @@ label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
 <div class="chips" id="sorts" style="margin:0 0 8px"><span class="muted" id="sortLbl" style="align-self:center;font-size:13px;margin-right:2px"></span><button class="chip on" data-s="prio"></button><button class="chip" data-s="date"></button><button class="chip" data-s="num"></button></div>
 <div id="note" class="muted" style="font-size:13px;margin:0 2px 8px"></div>
 <div id="list"></div>
-<footer class="appFooter">Planer v1.9.3<br>Created and designed by: <a href="https://dwsystem.eu" target="_blank" rel="noopener">DWSystem</a></footer>
+<footer class="appFooter">Planer v1.10.0<br>Created and designed by: <a href="https://dwsystem.eu" target="_blank" rel="noopener">DWSystem</a></footer>
 </main>
 <div class="modal" id="addModal"><div class="sheet"><h2 id="nHead" style="margin:0 0 6px"></h2><label class="btn" id="pdfLbl" style="display:block;text-align:center;margin:8px 0 4px;cursor:pointer;padding:12px">📄 <span id="pdfTxt"></span><input id="pdfIn" type="file" accept="application/pdf,.pdf" class="hidden"></label><label id="nLt"></label><input id="nTitle" maxlength="140"><label id="nLo"></label><input id="nObj" maxlength="80" placeholder="VF.50 Pakkeri"><label id="nLd"></label><textarea id="nDesc"></textarea><div style="display:flex;gap:8px;margin-top:14px"><button class="btn" id="nCancel" style="flex:1"></button><button class="btn primary" id="nSave" style="flex:1"></button></div></div></div>
 <div class="modal" id="histModal"><div class="sheet"><div style="display:flex;justify-content:space-between;align-items:center"><h2 id="histTitle" style="margin:0"></h2><button class="btn" id="histClose">✕</button></div><div id="histList" style="margin-top:10px;font-size:13px;line-height:1.6"></div></div></div>
@@ -82,19 +82,19 @@ pl:{lDesc:'Opis pracy',print:'Drukuj',prPick:'Język wydruku',prWait:'Przygotowu
  lPr:'Priorytet',lSt:'Status',lWho:'Przydzieleni pracownicy',lNeed:'🧰 Czego potrzeba do wykonania',phNeed:'materiały, narzędzia, osoby, zgoda, czas…',lNote:'💬 Komentarz',
  rep:'Zgłosił',term:'Termin',egSt:'Status EG',resp:'odpowiedzialny',own:'własna praca',openEg:'Otwórz w EG ↗',del:'Usuń',delQ:'Usunąć tę pracę na stałe? Zniknie też z historii.',due:'do',
  nHead:'Nowa praca',nT:'Tytuł',nO:'Obiekt / miejsce',nD:'Opis',cancel:'Anuluj',add:'Dodaj',needT:'Podaj tytuł',orig:'Oryginał',tr:'tłumaczenie automatyczne',delIn:'Zniknie za %n dn. (zrobione)',
- pdfBtn:'Importuj z raportu PDF',pdfRead:'Czytam PDF…',pdfOk:'Dodano pracę z PDF (WO %n).',pdfDup:'Praca WO %n już jest w Planerze.',pdfFail:'Nie udało się odczytać PDF.',photos:'Zdjęcia',err:'Błąd'},
+ pdfBtn:'Importuj z raportu PDF',pdfRead:'Czytam PDF…',pdfOk:'Dodano pracę z PDF (WO %n).',pdfDup:'Praca WO %n już jest w Planerze.',pdfFail:'Nie udało się odczytać PDF.',photos:'Zdjęcia',addPh:'Dodaj zdjęcie',phUp:'Wysyłam zdjęcie…',phOk:'Dodano zdjęcie.',phMax:'Można dodać najwyżej 6 zdjęć.',err:'Błąd'},
 en:{lDesc:'Job description',print:'Print',prPick:'Print language',prWait:'Preparing printout…',prPop:'Print window blocked – allow pop-ups.',addW:'＋ Add worker',delW:'− Remove worker from list',addWQ:'Name of the new worker:',delWQ:'Name of the worker to remove from the list:',trN:'translation',ign:'🚫 Ignored',ignBtn:'🚫 Ignore',unIgn:'↩ Restore to list',sub:'%a active · %t total',search:'Search (number, description, area, person…)',active:'🔥 Active',hist:'Change history',histAll:'Change history',histNone:'No changes.',ev:{ignOn:'Moved to ignored',ignOff:'Restored from ignored',prio:'Priority',status:'Status',whoAdd:'Assigned',whoDel:'Unassigned',favOn:'Added to favourites',favOff:'Removed from favourites',need:'What is needed',note:'Comment',ext:'Company name',add:'Job added',pdf:'Job added from PDF'},ext:'🏢 External company',extName:'Company name',sort:'Sort:',sPrio:'Priority',sDate:'Deadline',sNum:'Number #',fav:'⭐ Favourites',mine:'👤 Assigned to me',all:'📋 All',done:'✅ Done',none:'No jobs match these filters.',
  pr:{high:'🔴 High',med:'🟠 Medium',low:'🟢 Low',no:'none'},st:{todo:'To do',doing:'In progress',wait:'Waiting (material/person)',done:'✅ Done'},
  lPr:'Priority',lSt:'Status',lWho:'Assigned workers',lNeed:'🧰 What is needed to do it',phNeed:'materials, tools, people, permission, time…',lNote:'💬 Comment',
  rep:'Reported by',term:'Deadline',egSt:'EG status',resp:'responsible',own:'own job',openEg:'Open in EG ↗',del:'Delete',delQ:'Delete this job permanently?',due:'by',
  nHead:'New job',nT:'Title',nO:'Area / place',nD:'Description',cancel:'Cancel',add:'Add',needT:'Enter a title',orig:'Original',tr:'automatic translation',delIn:'Disappears in %n d (done)',
- pdfBtn:'Import from PDF report',pdfRead:'Reading PDF…',pdfOk:'Job added from PDF (WO %n).',pdfDup:'Job WO %n is already in Planner.',pdfFail:'Could not read the PDF.',photos:'Photos',err:'Error'},
+ pdfBtn:'Import from PDF report',pdfRead:'Reading PDF…',pdfOk:'Job added from PDF (WO %n).',pdfDup:'Job WO %n is already in Planner.',pdfFail:'Could not read the PDF.',photos:'Photos',addPh:'Add photo',phUp:'Uploading photo…',phOk:'Photo added.',phMax:'You can add up to 6 photos.',err:'Error'},
 no:{lDesc:'Beskrivelse',print:'Skriv ut',prPick:'Språk for utskrift',prWait:'Forbereder utskrift…',prPop:'Utskriftsvindu blokkert – tillat popup-vinduer.',addW:'＋ Legg til ansatt',delW:'− Fjern ansatt fra listen',addWQ:'Navn på ny ansatt:',delWQ:'Navn på ansatt som skal fjernes fra listen:',trN:'oversettelse',ign:'🚫 Ignorert',ignBtn:'🚫 Ignorer',unIgn:'↩ Gjenopprett til listen',sub:'%a aktive · %t totalt',search:'Søk (nummer, beskrivelse, område, person…)',active:'🔥 Aktive',hist:'Endringshistorikk',histAll:'Endringshistorikk',histNone:'Ingen endringer.',ev:{ignOn:'Flyttet til ignorerte',ignOff:'Gjenopprettet fra ignorerte',prio:'Prioritet',status:'Status',whoAdd:'Tildelt',whoDel:'Fjernet fra jobben',favOn:'Lagt til i favoritter',favOff:'Fjernet fra favoritter',need:'Hva trengs',note:'Kommentar',ext:'Bedriftsnavn',add:'Jobb lagt til',pdf:'Jobb lagt til fra PDF'},ext:'🏢 Ekstern bedrift',extName:'Navn på bedrift',sort:'Sorter:',sPrio:'Prioritet',sDate:'Frist',sNum:'Nummer #',fav:'⭐ Favoritter',mine:'👤 Tildelt meg',all:'📋 Alle',done:'✅ Ferdig',none:'Ingen jobber for disse filtrene.',
  pr:{high:'🔴 Høy',med:'🟠 Middels',low:'🟢 Lav',no:'ingen'},st:{todo:'Å gjøre',doing:'Pågår',wait:'Venter (materiell/person)',done:'✅ Ferdig'},
  lPr:'Prioritet',lSt:'Status',lWho:'Tildelte arbeidere',lNeed:'🧰 Hva trengs for å utføre',phNeed:'materiell, verktøy, folk, tillatelse, tid…',lNote:'💬 Kommentar',
  rep:'Meldt av',term:'Frist',egSt:'EG-status',resp:'ansvarlig',own:'egen jobb',openEg:'Åpne i EG ↗',del:'Slett',delQ:'Slette denne jobben for godt?',due:'innen',
  nHead:'Ny jobb',nT:'Tittel',nO:'Område / sted',nD:'Beskrivelse',cancel:'Avbryt',add:'Legg til',needT:'Skriv inn tittel',orig:'Original',tr:'automatisk oversettelse',delIn:'Forsvinner om %n d (ferdig)',
- pdfBtn:'Importer fra PDF-rapport',pdfRead:'Leser PDF…',pdfOk:'Jobb lagt til fra PDF (WO %n).',pdfDup:'Jobb WO %n finnes allerede i Planer.',pdfFail:'Kunne ikke lese PDF.',photos:'Bilder',err:'Feil'}};
+ pdfBtn:'Importer fra PDF-rapport',pdfRead:'Leser PDF…',pdfOk:'Jobb lagt til fra PDF (WO %n).',pdfDup:'Jobb WO %n finnes allerede i Planer.',pdfFail:'Kunne ikke lese PDF.',photos:'Bilder',addPh:'Legg til bilde',phUp:'Laster opp bilde…',phOk:'Bilde lagt til.',phMax:'Du kan legge til maks 6 bilder.',err:'Feil'}};
 const WF={Utworzone:{pl:'Utworzone',en:'Created',no:'Opprettet'},Zaplanowane:{pl:'Zaplanowane',en:'Planned',no:'Planlagt'},Rozpoczete:{pl:'Rozpoczęte',en:'Started',no:'Påbegynt'},Wykonane:{pl:'Wykonane',en:'Completed',no:'Utført'},'Do zaplanowania':{pl:'Do zaplanowania',en:'To be planned',no:'Skal planlegges'}};
 let lang=(()=>{try{const l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('vf-language')||'pl';return I[l]?l:(l==='nb'?'no':'pl')}catch(e){return 'pl'}})();
 const t=()=>I[lang],ucf=s=>s.charAt(0).toUpperCase()+s.slice(1);
@@ -155,6 +155,7 @@ function card(j){const T=t(),m=my(j),s=m.status||'todo',p=m.prio||'',op=open.has
  if(op){const pics=j.eg.pics||0;
   h+=`<div class="body"><div class="eg" style="margin-top:0"><b>EG</b>${j.manual?' ('+T.own+')':''}<br>${desc?esc(desc)+'<br>':''}${translated?`<span class="orig">${T.orig}: ${esc(j.eg.title)}${j.eg.desc?' – '+esc(j.eg.desc):''}<br>(${T.tr})</span><br>`:''}${T.rep}: ${esc(j.eg.createdBy||'—')} · ${esc(dm(j.eg.created))}${j.eg.from||j.eg.to?`<br>${T.term}: ${esc(dm(j.eg.from))} – ${esc(dm(j.eg.to))}`:''}${j.manual?'':`<br>${T.egSt}: ${esc((WF[j.eg.wf]||{})[lang]||j.eg.wf||'—')}${j.eg.objStatus?' · '+esc(j.eg.objStatus):''}${j.eg.resp?' · '+T.resp+': '+esc(j.eg.resp):''}<br><a href="${EG}${esc(j.nr)}" target="_blank" rel="noopener">${T.openEg}</a>`}</div>
   ${pics?`<div class="gal">${Array.from({length:pics},(_,i)=>`<img data-ph="${i+1}" loading="lazy" src="${photoUrl(j,i+1)}" alt="${T.photos}">`).join('')}</div>`:''}
+  ${!RO&&pics<6?`<button class="btn" data-addph style="margin-top:8px">📷 ${T.addPh}</button>`:''}
   <label>${T.lPr}</label><div class="seg pr" data-k="prio">${['high','med','low'].map(k=>`<button data-v="${k}" class="${p===k?'on':''}">${T.pr[k]}</button>`).join('')}<button data-v="" class="${!p?'on':''}">${T.pr.no}</button></div>
   <label>${T.lSt}</label><div class="seg" data-k="status">${Object.keys(T.st).map(k=>`<button data-v="${k}" class="${s===k?'on':''}">${T.st[k]}</button>`).join('')}</div>
   <label>${T.lWho}</label><div class="seg" data-k="who">${[...workers,'__ext'].map(w=>`<button data-v="${esc(w)}" class="${who.includes(w)?'on':''}">${esc(wl(w))}</button>`).join('')}</div>
@@ -175,6 +176,7 @@ $('list').addEventListener('click',async e=>{
  const ph=e.target.closest('[data-ph]');if(ph){openViewer(ph.src);return}
  const c=e.target.closest('.card');if(!c)return;const j=jobs.find(x=>x.nr===c.dataset.nr);if(!j)return;
  if(e.target.closest('[data-star]')){isFav(j)?favS.delete(j.nr):favS.add(j.nr);savePrefs();render();return}
+ if(e.target.closest('[data-addph]')){if(RO)return;phNr=j.nr;$('phIn').click();return}
  if(e.target.closest('[data-print]')){pickPrint(j);return}
  if(e.target.closest('[data-ign]')){isIgn(j)?ignS.delete(j.nr):ignS.add(j.nr);savePrefs();render();return}
  if(RO&&e.target.closest('[data-del],.seg button'))return;if(LIM&&e.target.closest('[data-del]'))return;if(LIM){const sb=e.target.closest('.seg button');if(sb&&['prio','who'].includes(sb.parentElement.dataset.k))return}if(e.target.closest('[data-del]')){if(!confirm(t().delQ))return;if(await removeJob(j))render();return}
@@ -182,6 +184,24 @@ $('list').addEventListener('click',async e=>{
  if(seg){const k=seg.parentElement.dataset.k,v=seg.dataset.v,m=my(j);if(k==='who'){const a=new Set(m.who||[]);if(a.has(v)){a.delete(v);logc(j,'whoDel','',v)}else{a.add(v);logc(j,'whoAdd','',v)}m.who=[...a]}else{const old=m[k]||(k==='status'?'todo':'');if(old!==v)logc(j,k,old,v);m[k]=v;if(k==='status'){if(v==='done')m.doneAt=new Date().toISOString();else delete m.doneAt}}save(j);render();return}
  if(e.target.closest('[data-tog]')){open.has(j.nr)?open.delete(j.nr):open.add(j.nr);render()}});
 $('list').addEventListener('change',e=>{if(RO)return;const x=e.target.closest('textarea[data-t],input[data-t]');if(!x)return;const c=x.closest('.card'),j=jobs.find(q=>q.nr===c.dataset.nr);if(!j)return;{const k=x.dataset.t,nv=x.value.trim();if((my(j)[k]||'')!==nv)logc(j,k,'',nv);my(j)[k]=nv}save(j);const top=window.scrollY;render();window.scrollTo(0,top)});
+/* ---- dodawanie zdjęć do pracy ---- */
+let phNr=null;
+{const i=document.createElement('input');i.type='file';i.id='phIn';i.accept='image/*';i.multiple=true;i.style.display='none';document.body.appendChild(i);
+ i.addEventListener('change',async()=>{const files=[...i.files];i.value='';const j=jobs.find(x=>x.nr===phNr);if(RO||!j||!files.length)return;
+  let n=j.eg.pics||0,added=0;toast(t().phUp);
+  try{for(const file of files){if(n>=6){toast(t().phMax);break}
+    const blob=await shrinkPhoto(file);let k=n+1,done=false;
+    while(k<=6&&!done){const {error}=await db.storage.from(BUCKET).upload('planer/'+j.nr+'/'+k+'.jpg',blob,{contentType:'image/jpeg',upsert:false});
+     if(!error){done=true}else if(/exist|duplicate/i.test(error.message||''))k++;else throw error}
+    if(!done){toast(t().phMax);break}n=k;added++}
+  }catch(x){console.warn(x);toast(t().err+': '+(x.message||x))}
+  if(!added)return;
+  const cur=jobs.find(x=>x.nr===j.nr)||j;cur.eg.pics=n;await save(cur);
+  if(MODE==='pub'&&uid===OWNER){try{const {data}=await db.from('planner_private').select('eg').eq('nr',cur.nr).maybeSingle();if(data)await db.from('planner_private').update({eg:{...data.eg,pics:Math.max(n,data.eg.pics||0)}}).eq('nr',cur.nr)}catch(x){}}
+  render();toast(t().phOk)})}
+async function shrinkPhoto(file){const url=URL.createObjectURL(file);try{const im=new Image();await new Promise((res,rej)=>{im.onload=res;im.onerror=()=>rej(new Error('image'));im.src=url});
+  const k=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  return await new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('image')),'image/jpeg',0.85))}finally{URL.revokeObjectURL(url)}}
 /* ---- nowa praca ---- */
 $('addBtn').onclick=()=>{if(RO)return;$('nTitle').value=$('nObj').value=$('nDesc').value='';$('addModal').classList.add('open');setTimeout(()=>$('nTitle').focus(),50)};
 function pickPrint(j){let m=document.getElementById('prModal');if(m)m.remove();m=document.createElement('div');m.id='prModal';m.className='modal open';
